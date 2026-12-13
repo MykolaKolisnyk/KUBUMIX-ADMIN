@@ -49,16 +49,6 @@
   gap: var(--ui-space-10);
 }
 
-.adminBackdrop .adminMeta .adminPlayerCoin255 {
-  grid-column: 1/-1;
-  min-height: 72px;
-}
-
-.adminBackdrop .adminPlayerCoin255 .adminCoinValue255 {
-  color: #ffcf75;
-  font-size: var(--type-heading-lg);
-}
-
 @media (max-width: 620px) {
   .adminCoinForm255 .adminCoinSearchRow255, .adminCoinActions255 {
     grid-template-columns: 1fr;

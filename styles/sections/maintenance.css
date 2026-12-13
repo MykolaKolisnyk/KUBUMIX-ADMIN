@@ -1,42 +1,86 @@
-/* Пропорції картки технічних робіт та редактора 12 мов. Завантажується лише у цій вкладці. */
-.adminMaintenance230 .maintenanceAdminCard {
-  width: min(720px, 100%);
-  box-sizing: border-box;
-  padding: 20px;
-  gap: 16px;
-  margin: 0 auto;
+/* Робочий простір технічних робіт: глобальний стан ліворуч, переклади праворуч. */
+.adminMaintenance230 .legacy-section { width: min(1040px, 100%); margin: 0 auto; }
+.adminMaintenance230 .maintenanceForm {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr);
+  gap: 14px;
+  align-items: start;
 }
-.adminMaintenance230 .maintenanceStateRow {
+.adminMaintenance230 .maintenanceSettings,
+.adminMaintenance230 .maintenanceLocaleEditor {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  min-width: 0;
+  background: var(--ui-surface-panel);
+  border: 1px solid var(--ui-line-subtle);
+  border-radius: 7px;
+  box-sizing: border-box;
+}
+.adminMaintenance230 h3 { font-size: 16px; font-weight: 600; margin: 0; }
+.adminMaintenance230 .maintenanceStateRow,
+.adminMaintenance230 .maintenanceEditorHead {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  border-bottom: 1px solid var(--ui-line);
-  padding-bottom: 12px;
+  gap: 10px;
 }
-.adminMaintenance230 .maintenanceStateRow p { margin: 0; }
-.adminMaintenance230 .maintenanceForm {
-  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
-  gap: 16px;
-  align-items: start;
+.adminMaintenance230 .maintenanceState {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 600;
+  font-size: 13px;
 }
-.adminMaintenance230 .maintenanceLocaleEditor {
-  display: grid;
-  gap: 8px;
-  min-width: 0;
+.adminMaintenance230 .maintenanceState::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
 }
-.adminMaintenance230 .maintenanceLocaleEditor textarea {
-  width: 100%;
-  box-sizing: border-box;
-  min-height: 92px;
-  resize: vertical;
+.adminMaintenance230 .maintenanceTime { display: grid; gap: 5px; padding: 12px 0; border-block: 1px solid var(--ui-line-subtle); }
+.adminMaintenance230 .maintenanceTime > span { color: var(--ui-text-muted); font-size: 13px; }
+.adminMaintenance230 .timer { font-size: 32px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.adminMaintenance230 .maintenanceShortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.adminMaintenance230 .maintenancePreset { min-height: 30px; padding: 4px; font-size: 12px; }
+.adminMaintenance230 .maintenanceLanguages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.adminMaintenance230 .maintenanceLanguage {
+  position: relative;
+  min-height: 32px;
+  padding: 5px 16px 5px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: var(--ui-surface-input);
+  border: 1px solid var(--ui-line-subtle);
 }
-.adminMaintenance230 .maintenanceLocaleEditor .meta { margin: 0; }
-.adminMaintenance230 .maintenanceStopRow { display: flex; justify-content: flex-start; }
-@media (max-width: 690px) {
+.adminMaintenance230 .maintenanceLanguage[aria-pressed='true'] { color: var(--ui-orange); border-color: var(--ui-orange); background: rgba(var(--ui-orange-rgb), .08); }
+.adminMaintenance230 .maintenanceLanguage.filled::after {
+  content: '';
+  position: absolute;
+  right: 6px;
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  background: #79d8a3;
+  border-radius: 50%;
+}
+.adminMaintenance230 .maintenanceProgress, .adminMaintenance230 .maintenanceCount { color: var(--ui-text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.adminMaintenance230 .maintenanceLocaleEditor textarea { min-height: 116px; width: 100%; resize: vertical; box-sizing: border-box; }
+.adminMaintenance230 .maintenanceCounterRow { display: flex; justify-content: flex-end; margin-top: -8px; }
+.adminMaintenance230 .maintenanceForm .form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 9px;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--ui-line-subtle);
+}
+.adminMaintenance230 .maintenanceForm .form-actions > button { min-width: 144px; }
+@media (max-width: 740px) {
   .adminMaintenance230 .maintenanceForm { grid-template-columns: 1fr; }
-  .adminMaintenance230 .maintenanceStateRow { flex-wrap: wrap; }
+  .adminMaintenance230 .maintenanceForm .form-actions { flex-wrap: wrap; }
 }
-
-.adminMaintenance230 .legacy-section { width: min(720px, 100%); margin: 0 auto; }
-.adminMaintenance230 .maintenanceForm .form-actions { margin-top: 0; }

@@ -142,7 +142,8 @@
     logo.alt = 'KUBUMIX';
     brand.append(logo, heading);
     brand.setAttribute('aria-label', 'KUBUMIX ADMIN');
-    head.append(brand, btn('Вийти', () => window.logoutAdmin(), 'adminSecondary'));
+    const logout = btn('Вийти', () => window.logoutAdmin(), 'adminSecondary adminLogout');
+    head.append(brand, logout);
     card.append(head);
     const body = el('div', 'adminBody'),
       left = el('section', 'adminList'),
@@ -240,7 +241,7 @@
       [notificationAnnouncementsTab, 'notifications'], [maintenanceTab, 'maintenance']]) tab.dataset.icon = icon;
     tabs.append(playersTab, presenceTab, reportsTab, mapsTab, appealsTab, giftsTab, coinsTab, notificationAnnouncementsTab, maintenanceTab);
     tabs.setAttribute('aria-label', tr('Administration sections', 'Розділи адміністрування'));
-    card.insertBefore(tabs, body);
+    head.insertBefore(tabs, logout);
     card.append(presencePane, reportPane, mapsPane, blockNav, blockedPane, appealsPane, giftsPane, coinsPane, notificationAnnouncementsPane, maintenancePane);
     reportPane.hidden = true;
     playersTab.classList.add('active');
@@ -727,10 +728,11 @@
           const status = el('span', 'adminPresenceBadge');
           status.dataset.presenceId = String(p.playerId);
           applyPresence(status, p.playerId);
-          identity.append(status);
+          row.append(status);
           list.append(row);
           if (selected === p.playerId) select(p);
         }
+        if (rows.length && !rows.some(p => p.playerId === selected)) select(rows[0]);
         refreshPresence(true);
       } catch (e) {
         if (panel && n === version) list.replaceChildren(window.uiState('error', error(e), '', {

@@ -851,13 +851,18 @@
   border-radius: var(--card-radius);
   background: var(--ui-surface-panel);
 }
-.adminGiftCampaignView { display: grid; gap: 12px; }
+.adminGiftCampaignView { display: grid; gap: 8px; width: min(1200px, 100%); margin: 0 auto; }
+.adminGiftToolbar { width: min(1200px, 100%); margin-inline: auto; }
+.adminGiftEquipmentFold { display: grid; border: 1px solid var(--ui-line-subtle); border-radius: 5px; padding: 12px; background: var(--ui-surface-input); }
+.adminGiftEquipmentFold > summary { font-size: 15px; font-weight: 600; color: var(--ui-text); cursor: pointer; }
+.adminGiftEquipmentFold[open] > summary { margin-bottom: 12px; }
+.adminGiftEquipmentFold .adminGiftEquipment { margin-top: 8px; }
 .adminBackdrop .adminGiftThemes { grid-template-columns: repeat(auto-fit, minmax(106px, 1fr)); gap: 7px; }
 .adminBackdrop .adminGiftTheme { min-height: 82px; padding: 6px; }
 .adminGiftThemeArt { width: 48px; height: 48px; }
 .adminBackdrop .adminGiftEditor > button[type="submit"] { justify-self: end; min-width: 180px; }
-.adminBackdrop .adminGiftCampaign { background: var(--ui-surface-panel); grid-template-columns: 68px minmax(0, 1fr) auto; padding: 12px; }
-.adminBackdrop .adminGiftCampaignArt { width: 68px; height: 68px; }
+.adminBackdrop .adminGiftCampaign { background: var(--ui-surface-panel); grid-template-columns: 54px minmax(0, 1fr) auto; padding: 10px 14px; border-color: var(--ui-line-subtle); gap: 12px; }
+.adminBackdrop .adminGiftCampaignArt { width: 54px; height: 54px; }
 @media(max-width: 620px) {
   .adminBackdrop .adminGiftCampaign { grid-template-columns: 54px minmax(0, 1fr); }
   .adminBackdrop .adminGiftCampaign > button { grid-column: 2; justify-self: end; }

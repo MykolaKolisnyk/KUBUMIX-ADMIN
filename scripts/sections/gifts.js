@@ -396,7 +396,7 @@ window.renderAdminGifts = async (pane, offset = 0) => {
     });
     if (!pane.isConnected || pane.hidden || seq !== adminEpoch) return;
     pane.replaceChildren();
-    const toolbar = el('div', 'adminReportToolbar');
+    const toolbar = el('div', 'adminReportToolbar adminGiftToolbar');
     const create = button(tr('Create gift', 'Створити подарунок'), () => switchEditor(true), 'adminPrimary');
     const back = button(tr('Back to list', 'До списку'), () => switchEditor(false));
     back.hidden = true;
@@ -551,7 +551,11 @@ window.renderAdminGifts = async (pane, offset = 0) => {
         tab.setAttribute('aria-pressed', String(key === selectedGroup));
         tabs.append(tab);
       }
-      form.append(el('h4', 'adminGiftSectionLabel', tr('Equipment', 'Спорядження')), tabs, grid, pager);
+      // Необов’язковий каталог розгортається лише коли потрібно додати предмети.
+      const equipment = el('details', 'adminGiftEquipmentFold'),
+        summary = el('summary', '', tr('Equipment', 'Спорядження'));
+      equipment.append(summary, tabs, grid, pager);
+      form.append(equipment);
       update();
     }
     const startCtrl = dateControl(time(), () => endCtrl.close()),
