@@ -1,5 +1,11 @@
 /* Основна палітра, типографіка, поля та кнопки з гри KUBUMIX. */
-@font-face{font-family:"IBM Plex Sans";src:url("../assets/fonts/IBM-Plex-Sans.ttf") format("truetype");font-weight:100 700;font-display:swap}
+@font-face {
+  font-family:"IBM Plex Sans";
+  src:url("../assets/fonts/IBM-Plex-Sans.ttf") format("truetype");
+  font-weight:100 700;
+  font-display:swap
+}
+
 :root {
   /* KUBUMIX UI palette: brand actions, selection, neutral surfaces and readable text. */
   --ui-orange: #ff9f10;
@@ -107,29 +113,96 @@
   --ui-space-40: 40px;
   --ui-space-48: 48px;
 }
+
 :root {
   --field-bg: var(--ui-surface-input);
-
   --field-border: var(--ui-line);
-
   --field-focus: var(--ui-blue-edge);
-
   --field-text: var(--ui-text);
-
   --field-radius: var(--input-radius);
-
   --field-height: 40px;
-
   --ui-field-gap: var(--ui-space-6);
-
   --ui-form-gap: var(--ui-space-10);
-
   --ui-action-gap: var(--ui-space-sm);
-
   --ui-section-gap: var(--ui-space-md);
 }
-:root{color-scheme:dark;--bg:var(--ui-surface-deep);--panel:var(--ui-surface-panel);--line:var(--ui-line);--text:var(--ui-text);--muted:var(--ui-text-muted);--orange:var(--ui-orange);--blue:var(--ui-blue);--radius:var(--ui-radius);--red:#ff9189;--green:#8ed6a5;--dialog-dim:#0008;font-family:var(--game-font)}
-*{box-sizing:border-box} html,body{margin:0;height:100%;background:var(--ui-surface-deep);color:var(--ui-text);font:var(--type-body)/1.4 var(--game-font)}
-[hidden]{display:none!important} h1,h2,h3,h4,p{margin:0} button,input,textarea,select{font:inherit;color:inherit;min-width:0} button{cursor:pointer} input,textarea,select{background:var(--ui-surface-deep);border:1px solid var(--ui-line-strong);border-radius:var(--input-radius);padding:8px 10px;min-height:34px} input[type=checkbox]{width:auto;min-height:0;accent-color:var(--ui-orange)}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px solid var(--ui-orange);outline-offset:1px}
-::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:var(--ui-surface-deep)}::-webkit-scrollbar-thumb{background:var(--ui-line-strong);border:2px solid var(--ui-surface-deep);border-radius:6px}
+
+:root {
+  color-scheme:dark;
+  --bg:var(--ui-surface-deep);
+  --panel:var(--ui-surface-panel);
+  --line:var(--ui-line);
+  --text:var(--ui-text);
+  --muted:var(--ui-text-muted);
+  --orange:var(--ui-orange);
+  --blue:var(--ui-blue);
+  --radius:var(--ui-radius);
+  --red:#ff9189;
+  --green:#8ed6a5;
+  --dialog-dim:#0008;
+  font-family:var(--game-font)
+}
+
+* {
+  box-sizing:border-box
+}
+
+html,body {
+  margin:0;
+  height:100%;
+  background:var(--ui-surface-deep);
+  color:var(--ui-text);
+  font:var(--type-body)/1.4 var(--game-font)
+}
+
+[hidden] {
+  display:none!important
+}
+
+h1,h2,h3,h4,p {
+  margin:0
+}
+
+button,input,textarea,select {
+  font:inherit;
+  color:inherit;
+  min-width:0
+}
+
+button {
+  cursor:pointer
+}
+
+input,textarea,select {
+  background:var(--ui-surface-deep);
+  border:1px solid var(--ui-line-strong);
+  border-radius:var(--input-radius);
+  padding:8px 10px;
+  min-height:34px
+}
+
+input[type=checkbox] {
+  width:auto;
+  min-height:0;
+  accent-color:var(--ui-orange)
+}
+
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline:1px solid var(--ui-orange);
+  outline-offset:1px
+}
+
+::-webkit-scrollbar {
+  width:8px;
+  height:8px
+}
+
+::-webkit-scrollbar-track {
+  background:var(--ui-surface-deep)
+}
+
+::-webkit-scrollbar-thumb {
+  background:var(--ui-line-strong);
+  border:2px solid var(--ui-surface-deep);
+  border-radius:6px
+}
