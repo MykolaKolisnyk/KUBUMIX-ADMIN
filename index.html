@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src https://vcfemeccohqyowkxrajv.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KUBUMIX ADMIN</title>
+<link rel="stylesheet" href="style.css">
+<script src="catalog.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main id="login" class="login">
+  <section class="login-card">
+    <img src="assets/game-logo.webp" width="180" alt="KUBUMIX">
+    <h1>Адміністративна панель</h1>
+    <p>Введіть секретний ключ адміністратора.</p>
+    <form id="loginForm">
+      <label for="key">Ключ доступу</label>
+      <input id="key" type="password" required autocomplete="off" placeholder="Секретний ключ">
+      <button class="primary" type="submit">Увійти</button>
+    </form>
+    <p id="loginError" role="status" class="error"></p>
+  </section>
+</main>
+<div id="admin" hidden>
+<header class="header"><div class="brand"><img src="assets/game-logo.webp" alt="KUBUMIX"><span>ADMIN</span></div><button id="logout" type="button">Вийти</button></header>
+<div class="layout">
+<nav id="nav" aria-label="Розділи"></nav>
+<main class="workspace">
+<section class="heading"><h1 id="title"></h1><div id="toolbar"></div></section>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="content"></div>
+</main>
+</div>
+</div>
+</body>
+</html>
