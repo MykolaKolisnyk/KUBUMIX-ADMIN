@@ -1,39 +1,46 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src https://vcfemeccohqyowkxrajv.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>KUBUMIX ADMIN</title>
-<link rel="stylesheet" href="style.css">
-<script src="catalog.js" defer></script>
-<script src="app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src https://vcfemeccohqyowkxrajv.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>KUBUMIX ADMIN</title>
+  <link rel="stylesheet" href="styles/base.css?v=3">
+  <link rel="stylesheet" href="styles/layout.css?v=3">
+  <link rel="stylesheet" href="styles/components.css?v=3">
+  <script type="module" src="scripts/core/app.js?v=3"></script>
 </head>
 <body>
-<main id="login" class="login">
-  <section class="login-card">
-    <img src="assets/game-logo.webp" width="180" alt="KUBUMIX">
-    <h1>Адміністративна панель</h1>
-    <p>Введіть секретний ключ адміністратора.</p>
-    <form id="loginForm">
-      <label for="key">Ключ доступу</label>
-      <input id="key" type="password" required autocomplete="off" placeholder="Секретний ключ">
-      <button class="primary" type="submit">Увійти</button>
-    </form>
-    <p id="loginError" role="status" class="error"></p>
-  </section>
-</main>
-<div id="admin" hidden>
-<header class="header"><div class="brand"><img src="assets/game-logo.webp" alt="KUBUMIX"><span>ADMIN</span></div><button id="logout" type="button">Вийти</button></header>
-<div class="layout">
-<nav id="nav" aria-label="Розділи"></nav>
-<main class="workspace">
-<section class="heading"><h1 id="title"></h1><div id="toolbar"></div></section>
-<div id="status" role="status" aria-live="polite"></div>
-<div id="content"></div>
-</main>
-</div>
-</div>
+  <main id="login" class="login">
+    <section class="login-card">
+      <div class="login-brand"><img data-brand src="assets/brand/logo.webp" alt="KUBUMIX"><strong class="wordmark" hidden>KUBU<span>MIX</span></strong></div>
+      <div class="eyebrow">ADMIN CONSOLE</div>
+      <h1>Вхід до адмінпанелі</h1>
+      <p class="meta">Керування ігровим сервером KUBUMIX.</p>
+      <form id="loginForm">
+        <label for="key">Секретний ключ<input id="key" type="password" required autocomplete="off" placeholder="Введіть ключ"></label>
+        <button class="primary" type="submit">Увійти</button>
+      </form>
+      <p id="loginError" role="status" class="error"></p>
+    </section>
+  </main>
+  <div id="admin" hidden>
+    <header class="header">
+      <div class="brand">
+        <img data-brand src="assets/brand/logo.webp" alt="KUBUMIX"><strong class="wordmark" hidden>KUBU<span>MIX</span></strong>
+        <div class="brand-name"><strong>ADMIN</strong><span>Панель керування</span></div>
+      </div>
+      <div class="header-actions"><span class="session"><i></i>Сеанс активний</span><button id="logout" type="button">Вийти</button></div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar"><nav id="nav" aria-label="Розділи"></nav><footer>KUBUMIX <span>ADMIN V3</span></footer></aside>
+      <main class="workspace">
+        <section class="heading"><div><div class="eyebrow">KUBUMIX / КЕРУВАННЯ</div><h1 id="title"></h1></div><div id="toolbar"></div></section>
+        <div id="status" role="status" aria-live="polite" hidden></div>
+        <div id="content"></div>
+      </main>
+    </div>
+  </div>
 </body>
 </html>

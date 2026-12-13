@@ -1,0 +1,35 @@
+button,input,textarea,select { border:1px solid var(--line); border-radius:var(--radius); background:#101d28; padding:8px 11px; }
+button { font-weight:500; min-height:35px; }
+button:hover:not(:disabled) { border-color:var(--orange); color:var(--text); }
+button:disabled { opacity:.5; cursor:default; }
+button.primary { background:var(--orange); color:#14212d; border-color:#ffb541; font-weight:600; }
+button.primary:hover:not(:disabled) { color:#14212d; background:#ffb343; }
+button.danger { color:var(--red); border-color:#69464e; }
+textarea { resize:vertical; min-height:90px; }
+label { display:grid; gap:6px; color:var(--muted); font-size:13px; font-weight:500; }
+#status { background:var(--panel); border-left:3px solid var(--blue); padding:9px 12px; color:var(--muted); margin-bottom:12px; }
+.error,#status.error { color:var(--red); border-color:var(--red); }
+#status.success { color:var(--green); border-color:var(--green); }
+.card { padding:17px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); display:grid; gap:12px; min-width:0; align-content:start; }
+.card h2 { margin-bottom:3px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:14px; }
+.stack,.list { display:grid; gap:10px; }
+.meta { color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+.good { color:var(--green); } .warn { color:var(--orange); } .bad { color:var(--red); }
+.metric { font-size:28px; font-weight:600; line-height:1.2; font-variant-numeric:tabular-nums; }
+.field-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:12px; }
+.full { grid-column:1/-1; }
+.list-item { display:grid; gap:7px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; }
+.list-head { font-weight:600; font-size:15px; }
+.empty { padding:32px 16px; text-align:center; color:var(--muted); }
+.detail { white-space:pre-wrap; overflow-wrap:anywhere; }
+.toolbar,.actions,.pagination,.form-actions,.inline-form { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.pagination { justify-content:center; }
+.toolbar input { max-width:100%; width:200px; }
+.form-actions { justify-content:flex-end; }
+.inline-form { align-items:end; }
+.inline-form label { flex:1 1 120px; }
+details { padding:9px 0; border-top:1px solid var(--line); }
+summary { cursor:pointer; color:var(--muted); }
+details[open] summary { margin-bottom:10px; }
+.card>.secondary,.card>button { justify-self:start; }
