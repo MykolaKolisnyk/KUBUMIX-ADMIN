@@ -1,3 +1,4 @@
+// Спільні DOM-компоненти: кнопки, поля, картки, списки та форматування значень. Не виконують серверних запитів.
 import { setStatus } from './status.js';
 export const $=id=>document.getElementById(id);
 export const el=(tag,cls='',value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!=null)e.textContent=String(value);return e};

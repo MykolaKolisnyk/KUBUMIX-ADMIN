@@ -111,6 +111,7 @@ const gameLanguage="uk";const formatKubcoins255=n=>Number(n).toLocaleString("uk-
           'Баланс перевищує технічний діапазон чисел'
         )
       })[e?.message] || err(e);
+    // Шукає гравця та показує його актуальний баланс перед операцією.
     async function lookup() {
       clearTimeout(timer);
       if (busy) return;
@@ -139,6 +140,7 @@ const gameLanguage="uk";const formatKubcoins255=n=>Number(n).toLocaleString("uk-
         if (n === seq) enable();
       }
     }
+    // Виконує підтверджене нарахування або списання; remove обирає напрям операції.
     async function change(remove) {
       const t = numeric(id.value),
         count = numeric(amount.value);

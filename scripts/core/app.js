@@ -26,6 +26,7 @@ window.makePlayerAvatar=(nickname,owner,_,guest)=>{const n=document.createElemen
 window.formatKubcoins255=n=>Number(n).toLocaleString('uk-UA');
 window.translateUiText=t=>t==='Technical maintenance'?'Технічні роботи':t;
 const styles=new Map();
+// Завантажує CSS лише потрібної вкладки та повторно використовує вже завантажений файл.
 const loadStyle=id=>{
  if(!['gifts','coins'].includes(id))return Promise.resolve();
  if(styles.has(id))return styles.get(id);

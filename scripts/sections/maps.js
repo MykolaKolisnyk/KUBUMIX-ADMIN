@@ -1,3 +1,4 @@
+// Модерація заявок на публікацію карт: список, деталі, рішення та оновлення поточної сторінки.
 import { el, button, node, heading, meta, msg, date, val, int, field, form, submit, card, item, appendList } from '../core/ui.js';
 import { pageScreen as paginated } from '../core/list.js';
 

@@ -1,3 +1,4 @@
+/* Спільне оформлення форм, кнопок, повідомлень та списків адміністративних розділів. */
 button,input,textarea,select { border:1px solid var(--line); border-radius:var(--radius); background:#101d28; padding:8px 11px; }
 button { font-weight:500; min-height:35px; }
 button:hover:not(:disabled) { border-color:var(--orange); color:var(--text); }

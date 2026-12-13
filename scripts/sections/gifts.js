@@ -203,6 +203,7 @@ const syncClock=v=>{const t=typeof v?.server_now==='number'?v.server_now:Date.pa
       'assets/gifts/' + (g.theme && Object.hasOwn(themes, g.theme) ? g.theme : 'standard') + '.webp?v=2.0.388'
     );
   // Перекладаємо лише стандартний текст обраної теми; авторські назви та описи не підміняємо.
+  // Бере локалізований текст подарунка з доступними резервними значеннями.
   const giftText390 = (g, enKey, ukKey, index) => {
     const localized = g.translations?.[gameLanguage]?.[index === 0 ? 'title' : 'description'];
     if (typeof localized === 'string' && localized.trim()) return localized;
@@ -241,6 +242,7 @@ const syncClock=v=>{const t=typeof v?.server_now==='number'?v.server_now:Date.pa
     'special:lx60',
     'special:lx80'
   ];
+  // Повертає унікальні записи каталогу, доступні для вибору нагород.
   const rewardCatalog = () => [...catalogMap.values()];
   const gearName = (id) => {
     const i = catalogMap.get(id);
@@ -252,7 +254,9 @@ const syncClock=v=>{const t=typeof v?.server_now==='number'?v.server_now:Date.pa
       return i?.en || id;
     }
   };
+  // Відбирає коректні цілі додатні кількості предметів у нагороді.
   const gearEntries = (g) => Object.entries(g?.equipment || {}).filter(([id, n]) => Number.isInteger(n) && n > 0);
+  // Додає ознаки підтримки каталогу і спорядження до запитів подарунків.
   const giftApi = (payload) => account().shop({ ...payload, gift_equipment_api: 1, gift_catalog_api: 1 });
   const rewardText = (g) =>
     [
@@ -266,6 +270,7 @@ const syncClock=v=>{const t=typeof v?.server_now==='number'?v.server_now:Date.pa
           { dateStyle: 'medium', timeStyle: 'short' }
         )
       : '—';
+  // Форматує період дії подарунка для відображення.
   const period = (g) =>
     g.ends_at
       ? tr('Valid until ', 'Дійсний до ') + date(g.ends_at)
@@ -298,6 +303,7 @@ const syncClock=v=>{const t=typeof v?.server_now==='number'?v.server_now:Date.pa
         'Сервер подарунків застарів або запит некоректний'
       )
     })[e?.message] || tr('Request failed. Please try again', 'Не вдалося виконати запит. Спробуйте ще раз');
+  // Перетворює часову позначку на локальний формат поля дати.
   const localInput = (ms) => {
     const d = new Date(ms),
       pad = (n) => String(n).padStart(2, '0');
@@ -320,6 +326,7 @@ const syncClock=v=>{const t=typeof v?.server_now==='number'?v.server_now:Date.pa
   };
   let openDateCalendar = null;
   window.closeGiftCalendar = () => openDateCalendar?.();
+  // Створює поле дати з вбудованим календарем і викликом обробника відкриття.
   const dateControl = (initial, onOpen) => {
     const root = el('div', 'giftDateControl'),
       value = el('input', 'ui-gifts-dateControl-value-input'),
@@ -336,6 +343,7 @@ const syncClock=v=>{const t=typeof v?.server_now==='number'?v.server_now:Date.pa
       cal = el('div', 'giftCalendar giftCalendarPopup');
     let events = null,
       watch = null;
+    // Розміщує календар відносно поля, щоб він залишився доступним.
     function position() {
       if (!root.isConnected || !trigger.getClientRects().length) {
         closeCalendar();
@@ -372,6 +380,7 @@ const syncClock=v=>{const t=typeof v?.server_now==='number'?v.server_now:Date.pa
           Math.min(useAbove ? anchor.top - h - 5 : anchor.bottom + 5, viewportH - h - margin)
         ) + 'px';
     }
+    // Приховує календар і прибирає прив’язані до нього обробники.
     function closeCalendar() {
       if (cal.hidden) return;
       cal.hidden = true;
@@ -383,6 +392,7 @@ const syncClock=v=>{const t=typeof v?.server_now==='number'?v.server_now:Date.pa
       if (cal.parentNode !== root) root.append(cal);
       refresh();
     }
+    // Відкриває календар та налаштовує навігацію.
     function openCalendar() {
       onOpen?.();
       openDateCalendar?.();
@@ -448,6 +458,7 @@ const syncClock=v=>{const t=typeof v?.server_now==='number'?v.server_now:Date.pa
       value.onchange?.();
       paint();
     };
+    // Малює сітку днів вибраного місяця та елементи вибору часу.
     function renderCalendar() {
       cal.replaceChildren();
       const heading = el('div', 'giftCalendarHead'),
@@ -566,6 +577,7 @@ const syncClock=v=>{const t=typeof v?.server_now==='number'?v.server_now:Date.pa
       }
     };
   };
+  // Визначає стан кампанії за поточним часом і межами її дії.
   const campaignStatus = (g, now) =>
     !g.active
       ? ['archived', tr('Archived', 'Архівований')]

@@ -24,6 +24,7 @@ const gameLanguage='uk';const api=p=>window.accountService.notifications(p);func
       : '';
   };
   // Оголошення показується обраною мовою; старі записи залишаються сумісними.
+  // Читає текст оголошення потрібною мовою з резервним значенням.
   function announcementText(n, key) {
     const value = n.translations?.[gameLanguage]?.[key];
     if (typeof value === 'string' && value.trim()) return value;
@@ -77,10 +78,12 @@ const gameLanguage='uk';const api=p=>window.accountService.notifications(p);func
       fields.set(code, { group, t, b, option, label });
       form.append(group);
     }
+    // Перемикає мовну версію в редакторі.
     function selectLanguage(code) {
       selector.value = code;
       for (const [id, f] of fields) f.group.hidden = id !== code;
     }
+    // Оновлює позначки стану заповнення перекладів.
     function updateLanguageLabels() {
       for (const f of fields.values())
         f.option.textContent = f.label + (f.t.value.trim() && f.b.value.trim() ? ' ✓' : '');
@@ -112,6 +115,7 @@ const gameLanguage='uk';const api=p=>window.accountService.notifications(p);func
       historyMore = false,
       historyBusy = false,
       confirmId = null;
+    // Відображає історію опублікованих оголошень.
     function paintHistory() {
       if (!history.isConnected) return;
       history.replaceChildren(
@@ -166,6 +170,7 @@ const gameLanguage='uk';const api=p=>window.accountService.notifications(p);func
         history.append(more);
       }
     }
+    // Читає історію з сервера; older запитує наступну порцію старіших записів.
     async function historyLoad(older = false) {
       if (historyBusy) return;
       historyBusy = true;
@@ -189,6 +194,7 @@ const gameLanguage='uk';const api=p=>window.accountService.notifications(p);func
         paintHistory();
       }
     }
+    // Відкликає оголошення за його серверним ID.
     async function retract(id) {
       if (historyBusy) return;
       historyBusy = true;
@@ -309,6 +315,7 @@ const gameLanguage='uk';const api=p=>window.accountService.notifications(p);func
       feedbackTab.textContent = tr('Player requests', 'Звернення гравців')+(feedbackUnread?' (' + feedbackUnread + ')': '');
       onUnread(feedbackUnread);
     }
+    // Перемикає між внутрішніми розділами повідомлень.
     function switchTab(show) {
       announcements.hidden = show;
       feedback.hidden = !show;
@@ -316,6 +323,7 @@ const gameLanguage='uk';const api=p=>window.accountService.notifications(p);func
       feedbackTab.classList.toggle('active', show);
       if (show)feedbackLoad();
     }
+    // Відображає отримані звернення гравців.
     function paintFeedback() {
       if (!feedback.isConnected) return;
       const head = el('div', 'notificationFeedbackToolbar');
@@ -361,6 +369,7 @@ const gameLanguage='uk';const api=p=>window.accountService.notifications(p);func
       }
       window.refreshPlayerAvatars?.();
     }
+    // Завантажує сторінку звернень; older продовжує з попереднього курсора.
     async function feedbackLoad(older = false) {
       if (feedbackBusy || !pane.isConnected || !window.accountService?.canAdmin) return;
       feedbackBusy = true;

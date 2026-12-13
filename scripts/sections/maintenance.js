@@ -1,3 +1,4 @@
+// Керування режимом технічних робіт через сервер: стан, повідомлення, орієнтовний час і ручне завершення.
 import { el, button, node, heading, meta, msg, date, val, int, field, form, submit, card, item, appendList } from '../core/ui.js';
 
 export async function render(ctx, e) {

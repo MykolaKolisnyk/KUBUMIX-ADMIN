@@ -90,6 +90,7 @@
     selected = null,
     returnFocus = null,
     mutating = false;
+  // Закриває інтерфейс і прибирає активні обробники, таймери та тимчасові елементи.
   function close() {
     if (mutating) return;
     clearInterval(presenceTimer);
@@ -163,6 +164,7 @@
     input.setAttribute('aria-label', input.placeholder);
     input.maxLength = 100;
     let playerSearchTimer = null;
+    // Відкладає запит пошуку, щоб не надсилати його після кожного натискання клавіші.
     const playerSearch = (delay) => {
       clearTimeout(playerSearchTimer);
       query = input.value.trim();
@@ -267,6 +269,7 @@
     let reportsOffset = 0,
       reportEpoch = 0,
       activeSection = false;
+    // Перемикає вкладку й запускає завантаження лише потрібного розділу.
     function view(show) {
       if (mutating || show === activeSection) return;
       activeSection = show;
@@ -327,6 +330,7 @@
       blockedOffset = 0,
       blockedRows = [],
       blockedMore = true;
+    // Відкриває картку гравця за його серверним ID.
     function openAdminPlayer536(id) {
       query = String(id);
       input.value = query;
@@ -335,6 +339,7 @@
       view(false);
       load();
     }
+    // Отримує список заблокованих гравців; reset скидає поточну сторінку.
     async function loadBlocked(reset = false) {
       if (reset) {
         blockedOffset = 0;
@@ -416,6 +421,7 @@
         }
       }
     }
+    // Завантажує скарги й створює елементи для їх модерації.
     async function loadReports() {
       const epoch = ++reportEpoch;
       reportPane.replaceChildren(window.uiState('loading', tr('Loading reports', 'Завантаження скарг')));
@@ -529,6 +535,7 @@
 
     let appealEpoch = 0,
       appealOffset = 0;
+    // Отримує апеляції та показує доступні рішення адміністратора.
     async function loadAppeals() {
       const epoch = ++appealEpoch;
       appealsPane.replaceChildren(window.uiState('loading', tr('Loading appeals', 'Завантаження оскаржень')));
@@ -718,6 +725,7 @@
           );
       }
     }
+    // Передає відкриття заявок карт окремому модулю.
     function loadMaps() {
       window.loadAdminSection('maps', mapsPane);
     }
@@ -749,6 +757,7 @@
     const liveForm = el('form', 'adminSearch');
     let presenceSearchTimer = null;
     liveForm.append(liveSearch);
+    // Відкладає оновлення результатів пошуку серед підключених користувачів.
     const presenceSearch = (delay) => {
       clearTimeout(presenceSearchTimer);
       liveQuery = liveSearch.value.trim();
@@ -786,6 +795,7 @@
     livePages.append(livePrev, liveNext);
     livePrev.disabled = liveNext.disabled = true;
     presencePane.append(liveTotals, liveControls, liveResults, livePages);
+    // Оновлює індикатор онлайн-стану конкретного користувача.
     function applyPresence(node, id) {
       const data = presenceStatuses[String(id)],
         mode = presenceKnown && data ? data.mode || 'unknown' : 'unknown';
@@ -794,10 +804,12 @@
       if (data?.seenAt) node.title = tr('Last signal: ', 'Останній сигнал: ') + date(data.seenAt);
       else node.removeAttribute('title');
     }
+    // Оновлює індикатори присутності у вже показаних картках.
     function paintPresenceStatuses() {
       for (const node of body.querySelectorAll('[data-presence-id]'))
         applyPresence(node, node.dataset.presenceId);
     }
+    // Відображає підключених гравців і гостей за відповіддю сервера.
     function renderLive(r) {
       liveTotals.replaceChildren();
       const total = el('div', 'adminPresenceTotal');
@@ -839,6 +851,7 @@
       livePrev.disabled = liveOffset === 0;
       liveNext.disabled = r.players.length <= 50;
     }
+    // Оновлює онлайн-стан; force дозволяє обійти звичайну затримку оновлення.
     async function refreshPresence(force = false) {
       if (!panel || document.hidden || mutating) return;
       if (!force && liveResults.contains(document.activeElement)) return;
@@ -896,6 +909,7 @@
       }
     }
 
+    // Отримує список гравців з активним фільтром і параметрами сторінки.
     async function load() {
       const n = ++version;
       detailVersion++;
@@ -957,6 +971,7 @@
           );
       }
     }
+    // Завантажує деталі обраного гравця і доступні адміністративні дії.
     async function select(p) {
       selected = p.playerId;
       const n = ++detailVersion;
