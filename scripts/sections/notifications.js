@@ -44,7 +44,7 @@ const feedbackCategories = {
 window.renderNotificationsAdministration = function (pane, onUnread = () => {}) {
   if (!window.accountService?.canAdmin) return;
   const form = el('form', 'notificationAdminForm'),
-    heading = el('h3', 'notificationAdminHeading', tr('Announcements', 'Оголошення')),
+    heading = el('h3', 'notificationAdminHeading', tr('New announcement', 'Нове оголошення')),
     status = el('p', 'notificationStatus'),
     history = el('div', 'notificationAdminHistory');
   function field(container, label, area, max) {
@@ -276,7 +276,7 @@ window.renderNotificationsAdministration = function (pane, onUnread = () => {}) 
     }
   };
   const tabs = el('div', 'notificationAdminTabs'),
-    announcements = el('div', 'notificationAdminSection'),
+    announcements = el('div', 'notificationAdminSection notificationAdminEditorLayout'),
     feedback = el('div', 'notificationAdminSection');
   let feedbackRows = [],
     feedbackUnread = 0,
@@ -302,7 +302,7 @@ window.renderNotificationsAdministration = function (pane, onUnread = () => {}) 
   function paintFeedback() {
     if (!feedback.isConnected) return;
     const head = el('div', 'notificationFeedbackToolbar');
-    head.append(el('h3', 'notificationAdminHeading', tr('Player requests', 'Звернення гравців')), button(tr('Refresh', 'Оновити'), () => feedbackLoad()));
+    head.append(button(tr('Refresh', 'Оновити'), () => feedbackLoad()));
     feedback.replaceChildren(head);
     if (feedbackError) feedback.append(el('p', 'notificationStatus', tr('Could not load requests', 'Не вдалося завантажити звернення')));else if (!feedbackRows.length) feedback.append(window.uiState(feedbackBusy ? 'loading' : 'empty', feedbackBusy ? tr('Loading', 'Завантаження') : tr('No requests', 'Немає звернень')));
     for (const r of feedbackRows) {

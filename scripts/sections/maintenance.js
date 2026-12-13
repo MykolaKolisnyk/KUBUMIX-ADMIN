@@ -49,8 +49,7 @@ export async function render(ctx, epoch) {
     update();
   });
   update();
-  const editor = node('maintenanceLocaleEditor', locale.label, message.label, count,
-    meta('Якщо переклад відсутній, використовується англійський текст.'));
+  const editor = node('maintenanceLocaleEditor', locale.label, message.label, count);
   const f = form(minutes, editor);
   f.classList.add('maintenanceForm');
   submit(f, m.enabled ? 'Оновити таймер' : 'Увімкнути технічні роботи', () => {
@@ -70,7 +69,7 @@ export async function render(ctx, epoch) {
       translations, revision: Number(m.revision)
     }, m.enabled ? 'Змінити таймер?' : 'Увімкнути технічні роботи?', () => open());
   });
-  const statusCard = card('Поточний стан', node('maintenanceStateRow', state, time), f);
+  const statusCard = node('card', node('maintenanceStateRow', state, time), f);
   statusCard.classList.add('maintenanceAdminCard');
   if (m.enabled) {
     statusCard.append(node('maintenanceStopRow', button('Вимкнути технічні роботи', () => action('maintenance.set', {

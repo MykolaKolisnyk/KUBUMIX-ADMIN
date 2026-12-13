@@ -141,6 +141,7 @@
     logo.src = 'assets/brand/logo.webp';
     logo.alt = 'KUBUMIX';
     brand.append(logo, heading);
+    brand.setAttribute('aria-label', 'KUBUMIX ADMIN');
     head.append(brand, btn('Вийти', () => window.logoutAdmin(), 'adminSecondary'));
     card.append(head);
     const body = el('div', 'adminBody'),
@@ -200,8 +201,8 @@
         selected = null;
         load();
       });
-    pages.append(prev, next);
-    left.append(presenceSummary, search, notice, list, pages);
+    pages.append(prev, notice, next);
+    left.append(search, presenceSummary, list, pages);
     const tabs = el('nav', 'adminTabs'),
       playersTab = btn(tr('Players', 'Гравці'), () => view(false)),
       reportsTab = btn(tr('Reports', 'Скарги'), () => view(true)),
@@ -233,6 +234,10 @@
     const maintenanceTab = btn(window.translateUiText?.('Technical maintenance') || tr('Technical maintenance', 'Технічні роботи'), () => view('maintenance')),
       maintenancePane = el('section', 'adminReportPane adminMaintenance230');
     maintenancePane.hidden = true;
+    // Іконки вкладок — декоративні; підпис залишається доступним і не дублюється.
+    for (const [tab, icon] of [[playersTab, 'players'], [presenceTab, 'presence'], [reportsTab, 'reports'],
+      [mapsTab, 'maps'], [appealsTab, 'moderation'], [giftsTab, 'gifts'], [coinsTab, 'coins'],
+      [notificationAnnouncementsTab, 'notifications'], [maintenanceTab, 'maintenance']]) tab.dataset.icon = icon;
     tabs.append(playersTab, presenceTab, reportsTab, mapsTab, appealsTab, giftsTab, coinsTab, notificationAnnouncementsTab, maintenanceTab);
     tabs.setAttribute('aria-label', tr('Administration sections', 'Розділи адміністрування'));
     card.insertBefore(tabs, body);
@@ -358,9 +363,9 @@
         if (!panel || epoch !== reportEpoch) return;
         reportPane.replaceChildren();
         const toolbar = el('div', 'adminReportToolbar');
-        toolbar.append(el('h3', 'ui-adminPanel-loadReports-toolbar-h3', tr('Player reports', 'Скарги гравців')), btn(tr('Refresh', 'Оновити'), loadReports));
+        toolbar.append(el('h3', 'ui-adminPanel-loadReports-toolbar-h3', tr('Player reports', 'Скарги')), btn(tr('Refresh', 'Оновити'), loadReports));
         reportPane.append(toolbar);
-        if (!result.reports.length) reportPane.append(window.uiState('empty', tr('No reports', 'Скарг немає'), tr('Submitted reports will appear here', 'Тут з’являтимуться скарги гравців'), {
+        if (!result.reports.length) reportPane.append(window.uiState('empty', tr('No reports', 'Скарг немає'), '', {
           icon: 'documents'
         }));
         for (const item of result.reports.slice(0, 50)) {
@@ -706,7 +711,7 @@
         prev.disabled = offset === 0;
         next.disabled = result.players.length <= 50;
         list.replaceChildren();
-        notice.textContent = rows.length ? tr('Players', 'Гравці') + ': ' + (offset + 1) + '–' + (offset + rows.length) : '';
+        notice.textContent = rows.length ? (offset + 1) + '–' + (offset + rows.length) : '0';
         if (!rows.length) list.append(window.uiState(query ? 'search' : 'empty', tr('No players found', 'Гравців не знайдено'), '', {
           icon: query ? 'search' : 'profile'
         }));
@@ -717,7 +722,8 @@
             name = el('strong', 'ui-adminPanel-load-name-strong', p.nickname || '—'),
             sub = el('small', 'ui-adminPanel-load-sub-small', '#' + p.playerId + ', Lvl ' + p.level);
           identity.append(name, sub);
-          row.append(window.makePlayerAvatar(p.nickname, p.playerId === 1, false), identity, el('span', p.blocked ? 'adminBadge banned' : 'adminBadge', p.blocked ? tr('Blocked', 'Заблоковано') : tr('Account active', 'Акаунт активний')));
+          row.append(window.makePlayerAvatar(p.nickname, p.playerId === 1, false), identity);
+          if (p.blocked) row.append(el('span', 'adminBadge banned', tr('Blocked', 'Заблоковано')));
           const status = el('span', 'adminPresenceBadge');
           status.dataset.presenceId = String(p.playerId);
           applyPresence(status, p.playerId);
@@ -771,11 +777,15 @@
       }).then(r => {
         if (n !== detailVersion || !walletCell.isConnected) return;
         coinText.textContent = formatKubcoins255(r.balance);
-        coinExact.textContent = r.balance >= 1000 ? r.balance.toLocaleString(document.documentElement.lang === 'uk' ? 'uk-UA' : 'en-US') : '';
+        coinExact.textContent = '';
       }).catch(() => {
         if (n === detailVersion) coinText.textContent = '—';
       });
-      for (const row of list.children) row.classList.toggle('selected', row.dataset.playerId === String(p.playerId));
+      for (const row of list.children) {
+        const active = row.dataset.playerId === String(p.playerId);
+        row.classList.toggle('selected', active);
+        if (row.tagName.toLowerCase() === 'button') row.setAttribute('aria-pressed', String(active));
+      }
       if (p.blocked) {
         const ban = el('div', 'adminCurrentBan');
         ban.append(raw362(el('strong', 'ui-adminPanel-select-ban-strong', p.reason || tr('Reason not specified', 'Причину не зазначено')), p.reason), el('p', 'ui-adminPanel-select-ban-p', p.until ? tr('Until ', 'До ') + date(p.until) : tr('Permanent ban', 'Безстрокове блокування')));

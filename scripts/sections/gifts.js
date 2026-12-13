@@ -397,7 +397,11 @@ window.renderAdminGifts = async (pane, offset = 0) => {
     if (!pane.isConnected || pane.hidden || seq !== adminEpoch) return;
     pane.replaceChildren();
     const toolbar = el('div', 'adminReportToolbar');
-    toolbar.append(el('h3', 'ui-gifts-toolbar-h3', tr('Gift campaigns', 'Подарунки')), button(tr('Refresh', 'Оновити'), () => window.renderAdminGifts(pane, offset)));
+    const create = button(tr('Create gift', 'Створити подарунок'), () => switchEditor(true), 'adminPrimary');
+    const back = button(tr('Back to list', 'До списку'), () => switchEditor(false));
+    back.hidden = true;
+    const refresh = button(tr('Refresh', 'Оновити'), () => window.renderAdminGifts(pane, offset));
+    toolbar.append(create, back, refresh);
     pane.append(toolbar);
     const ready = result.campaign_api >= 4 && result.gift_translation_api === 1 && !!result.server_now,
       gearReady = result.gift_equipment_api === 1,
@@ -407,10 +411,11 @@ window.renderAdminGifts = async (pane, offset = 0) => {
     if (!pane.isConnected || pane.hidden || seq !== adminEpoch) return;
     const dictionary = new Map(dictionaries);
     const presetFor = (code, labels) => code === 'uk' ? [labels[1], labels[3]] : [dictionary.get(code)?.[labels[0].toLowerCase()] || labels[0], dictionary.get(code)?.[labels[2].toLowerCase()] || labels[2]];
-    const form = el('form', 'adminGiftForm'),
+    const form = el('form', 'adminGiftForm adminGiftEditor'),
       amount = el('input'),
       msg = el('p', 'adminNotice');
     form.noValidate = true;
+    form.hidden = true;
     amount.type = 'text';
     amount.inputMode = 'numeric';
     amount.value = '0';
@@ -470,12 +475,13 @@ window.renderAdminGifts = async (pane, offset = 0) => {
       b.append(themeArt({
         theme: key
       }, 'adminGiftThemeArt'), el('span', '', localizedGameText(labels[0], labels[1])));
+      b.querySelector('img')?.setAttribute('loading', 'lazy');
       b.classList.toggle('selected', key === selected);
       b.setAttribute('aria-pressed', String(key === selected));
       themeButtons.push([key, b]);
       picker.append(b);
     }
-    form.append(el('h4', 'adminGiftSectionLabel', tr('1. Gift appearance', '1. Оформлення подарунка')), picker, el('h4', 'adminGiftSectionLabel', tr('2. Gift details', '2. Вміст подарунка')), translations, field(tr('Kubcoins', 'Кубкоїни'), amount));
+    form.append(el('h4', 'adminGiftSectionLabel', tr('Gift appearance', 'Оформлення')), picker, el('h4', 'adminGiftSectionLabel', tr('Gift details', 'Назва й опис')), translations, field(tr('Kubcoins', 'Кубкоїни'), amount));
     const gearInputs = new Map();
     if (gearReady) {
       const catalog = catalogReady ? rewardCatalog() : gearIds.map(id => catalogMap.get(id)).filter(Boolean);
@@ -545,7 +551,7 @@ window.renderAdminGifts = async (pane, offset = 0) => {
         tab.setAttribute('aria-pressed', String(key === selectedGroup));
         tabs.append(tab);
       }
-      form.append(el('h4', 'adminGiftSectionLabel', tr('Gift contents', 'Вміст подарунка')), tabs, grid, pager);
+      form.append(el('h4', 'adminGiftSectionLabel', tr('Equipment', 'Спорядження')), tabs, grid, pager);
       update();
     }
     const startCtrl = dateControl(time(), () => endCtrl.close()),
@@ -559,7 +565,7 @@ window.renderAdminGifts = async (pane, offset = 0) => {
     foreverLabel.append(forever, el('span', 'ui-gifts-foreverLabel-span', tr('No expiry', 'Без обмеження терміну')));
     forever.onchange = () => endCtrl.setDisabled(forever.checked);
     periodGrid.append(field(tr('Available from', 'Доступний з'), startCtrl.root), field(tr('Valid until', 'Дійсний до'), endCtrl.root));
-    form.append(el('h4', 'adminGiftSectionLabel', tr('3. Validity period', '3. Період дії')), periodGrid, foreverLabel);
+    form.append(el('h4', 'adminGiftSectionLabel', tr('Validity period', 'Період дії')), periodGrid, foreverLabel);
     const audience = {
         value: 'all'
       },
@@ -569,7 +575,7 @@ window.renderAdminGifts = async (pane, offset = 0) => {
     player.inputMode = 'numeric';
     player.pattern = '[1-9][0-9]{0,15}';
     player.maxLength = 16;
-    player.placeholder = tr('Example: 42', 'Наприклад: 42');
+    player.placeholder = '';
     player.disabled = true;
     const playerField = field(tr('Player ID', 'ID гравця'), player);
     playerField.hidden = true;
@@ -587,7 +593,7 @@ window.renderAdminGifts = async (pane, offset = 0) => {
     const modes = [['all', button(tr('All registered players', 'Усі зареєстровані гравці'), () => choose('all'))], ['player', button(tr('Specific player by ID', 'Конкретний гравець за ID'), () => choose('player'))]];
     modes.forEach(([, b]) => recipient.append(b));
     choose('all');
-    form.append(el('h4', 'adminGiftSectionLabel', tr('4. Recipients', '4. Одержувачі')), recipient, playerField);
+    form.append(el('h4', 'adminGiftSectionLabel', tr('Recipients', 'Одержувачі')), recipient, playerField);
     const submit = button(tr('Publish gift', 'Опублікувати подарунок'), () => {}, 'adminPrimary');
     submit.type = 'submit';
     submit.disabled = !ready;
@@ -682,7 +688,21 @@ window.renderAdminGifts = async (pane, offset = 0) => {
       }
     };
     const list = el('div', 'adminGiftCampaignList');
-    pane.append(el('h3', 'adminGiftListTitle', tr('Published gifts', 'Опубліковані подарунки')), list);
+    const campaignView = el('div', 'adminGiftCampaignView');
+    campaignView.append(list);
+    pane.append(campaignView);
+    // Перемикання списку та редактора зберігає чернетку та всі вибрані нагороди.
+    function switchEditor(open) {
+      if (submit.disabled && ready && open === false && !form.hidden) return;
+      form.hidden = !open;
+      campaignView.hidden = open;
+      create.hidden = open;
+      back.hidden = !open;
+      refresh.hidden = open;
+      window.closeGiftCalendar?.();
+      pane.scrollTop = 0;
+      (open ? form.querySelector('button') : create)?.focus?.();
+    }
     if (!result.gifts?.length) list.append(el('p', 'giftState', tr('No gifts on this page', 'На цій сторінці немає подарунків')));
     for (const g of result.gifts || []) {
       const card = el('article', 'adminGiftCampaign'),
@@ -722,7 +742,7 @@ window.renderAdminGifts = async (pane, offset = 0) => {
       prev.disabled = offset === 0;
       next.disabled = !result.has_more;
       nav.append(prev, el('span', 'ui-gifts-nav-span', String(Math.floor(offset / 50) + 1)), next);
-      pane.append(nav);
+      campaignView.append(nav);
     }
   } catch (e) {
     if (pane.isConnected && !pane.hidden && seq === adminEpoch) {

@@ -1,71 +1,65 @@
 /* Оригінальна панель: верхні вкладки, список гравців, деталі та модерація. */
+/* Каркас окремої адмінпанелі: центрована робоча область, стабільна шапка та прокручуваний вміст. */
 .adminBackdrop {
   position: fixed;
   inset: 0;
   z-index: 90000;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: minmax(0, 1fr);
-  place-items: center;
-  padding: var(--ui-space-20);
-  box-sizing: border-box;
-  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  background: var(--ui-surface-deep);
   color: var(--ui-text);
+  overflow: hidden;
 }
-
 .adminCard {
-  width: min(1220px, 100%);
-  height: min(820px, 100%);
-  max-height: 100%;
+  width: min(100%, 1480px);
+  height: 100%;
   min-height: 0;
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   background: var(--ui-surface-input);
-  border: 1px solid var(--ui-line);
-  box-shadow: 0 20px 60px #0008;
+  border-inline: 1px solid var(--ui-line-subtle);
   overflow: hidden;
-  border-radius: var(--panel-radius);
 }
-
 .adminHead {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--ui-space-lg);
-  padding: var(--ui-space-18) var(--ui-space-24);
-  border-bottom: 1px solid var(--section-divider);
-  background: var(--ui-surface-card);
+  gap: 12px;
+  padding: 8px 20px;
+  min-height: 62px;
+  border-bottom: 1px solid var(--ui-line-subtle);
+  background: var(--ui-surface-panel);
 }
-
-.adminHead h2 {
-  margin: var(--ui-space-xs) 0 0;
-  font-size: var(--type-title);
-}
-
-.adminHead small {
-  font-weight: var(--weight-heavy);
-  color: var(--ui-orange-text);
-  letter-spacing: 0.08em;
-}
-
+.adminHead .adminBrand { display: flex; align-items: center; gap: 12px; }
+.adminBrand img { width: 112px; height: 46px; object-fit: contain; }
+.adminHead h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .adminBody {
   display: grid;
-  grid-template-columns: minmax(260px, 2fr) minmax(0, 3fr);
+  grid-template-columns: clamp(300px, 30%, 424px) minmax(0, 1fr);
   flex: 1;
   min-height: 0;
+  padding: 16px 20px 20px;
+  gap: 16px;
 }
-
 .adminList, .adminDetail {
-  padding: var(--ui-space-18);
-  overflow: auto;
+  padding: 14px;
   min-height: 0;
+  min-width: 0;
+  background: var(--ui-surface-panel);
+  border: 1px solid var(--ui-line-subtle);
+  border-radius: var(--card-radius);
 }
-
 .adminList {
-  border-right: 1px solid var(--ui-line);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 10px;
+  overflow: hidden;
 }
-
+.adminList .adminRows { overflow: auto; align-content: start; padding-right: 4px; scrollbar-width: thin; }
+.adminList .adminPages { margin-top: 0; justify-content: space-between; align-items: center; }
+.adminList .adminPages .adminNotice { margin: 0; font-variant-numeric: tabular-nums; }
+.adminDetail { overflow: auto; padding: 20px; }
+.adminDetail > .adminUiState.select { min-height: 100%; align-content: center; }
 .adminSearch {
   display: flex;
   gap: var(--ui-space-6);
@@ -89,10 +83,14 @@
   border: 1px solid var(--ui-line-strong);
   color: var(--ui-text);
   font-size: var(--type-label);
-  font-weight: var(--weight-bold);
+  font-family: var(--game-font);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+  text-align: center;
   line-height: normal;
   font-style: normal;
-  padding: var(--ui-space-10) var(--ui-space-14);
+  padding: 8px 12px;
+  min-height: 36px;
   cursor: pointer;
   border-radius: var(--button-radius);
   white-space: nowrap;
@@ -109,13 +107,14 @@
 
 .adminBackdrop .adminPrimary {
   background: var(--ui-orange);
-  color: #15202a;
+  color: #14212d;
   border-color: var(--ui-orange-edge);
 }
 
 .adminBackdrop .adminDanger {
-  background: #b83836;
-  border-color: #e66a65;
+  background: #382830;
+  color: #ffaaa0;
+  border-color: #80515a;
 }
 
 .adminNotice, .adminEmpty {
@@ -135,9 +134,10 @@
   gap: var(--ui-space-10);
   text-align: left;
   align-items: center;
-  background: var(--ui-surface-card);
-  padding: var(--ui-space-10);
+  background: var(--ui-surface-input);
+  padding: 9px;
   white-space: normal;
+  border-color: var(--ui-line-subtle);
 }
 
 .adminRow .playerAvatar {
@@ -167,6 +167,7 @@
 .adminBadge {
   font-size: var(--type-caption);
   color: #8ed6a5;
+  background: #233e32;
   border: 1px solid #477061;
   padding: var(--ui-space-xs) var(--ui-space-6);
   white-space: nowrap;
@@ -175,6 +176,7 @@
 .adminBadge.banned {
   color: #ff9189;
   border-color: #965550;
+  background: #3b2b34;
 }
 
 .adminPages {
@@ -300,7 +302,7 @@
 }
 
 .adminReportPane {
-  padding: var(--ui-space-18);
+  padding: 20px;
   overflow-y: auto;
   overflow-x: hidden;
   flex: 1;
@@ -315,7 +317,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--ui-space-sm);
-  margin-bottom: var(--ui-space-sm);
+  margin-bottom: 14px;
 }
 
 .adminReportToolbar h3 {
@@ -618,21 +620,23 @@
 
 .adminBackdrop .adminMeta {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--ui-space-10);
-  margin: 10px 0 var(--ui-section-gap);
+  grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+  gap: 10px;
+  margin: 14px 0 20px;
 }
 
 .adminBackdrop .adminMeta > div {
   min-width: 0;
-  padding: var(--ui-space-14);
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: var(--ui-space-sm);
+  gap: 5px;
+  border: 1px solid var(--ui-line-subtle);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-input);
 }
 
 .adminBackdrop .adminMeta .adminPlayerCoin255 {
-  grid-column: 1/-1;
   min-height: 72px;
 }
 
@@ -684,7 +688,7 @@
   padding: var(--ui-space-10) var(--ui-space-md);
   background: var(--ui-surface-card);
   border: 1px solid var(--ui-line);
-  margin-bottom: var(--ui-space-md);
+  margin-bottom: 0;
   color: var(--ui-text);
 }
 
@@ -734,14 +738,15 @@
 
 .adminPresenceTotal, .adminPresenceCount {
   display: grid;
-  grid-template-rows: 32px minmax(20px, auto) 17px;
+  grid-template-rows: 28px minmax(18px, auto) auto;
   align-content: start;
   align-items: center;
   gap: var(--ui-space-xs);
   min-width: 0;
   background: var(--ui-surface-card);
   border: 1px solid var(--ui-line);
-  padding: var(--ui-space-md);
+  padding: 12px;
+  border-radius: var(--card-radius);
   box-sizing: border-box;
 }
 
@@ -860,45 +865,60 @@
   flex: none;
 }
 
+/* Навігація: однакові вкладки, компактні піктограми та один індикатор активного розділу. */
 .adminCard > .adminTabs {
   flex: none;
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 0;
-  padding: 0;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 5px;
+  padding: 8px 12px;
   align-items: stretch;
-  background: var(--ui-surface-card);
-  border-bottom: 1px solid var(--ui-line);
+  background: var(--ui-surface-panel);
+  border-bottom: 1px solid var(--ui-line-subtle);
 }
-
 .adminCard > .adminTabs > button {
   display: flex;
+  gap: 6px;
   align-items: center;
   justify-content: center;
-  text-align: center;
   min-width: 0;
-  min-height: 46px;
+  min-height: 42px;
+  padding: 7px 5px;
   white-space: normal;
   overflow-wrap: anywhere;
-  line-height: 1.15;
-  font-size: var(--type-label);
-  margin: 0;
-  padding: var(--ui-space-sm) var(--ui-space-6);
-  border: 0;
-  border-radius: 0;
-  background: linear-gradient(var(--ui-button-top), var(--ui-button-bottom));
-  color: var(--ui-text);
-  box-shadow: none;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ui-text-secondary);
 }
-
-.adminCard > .adminTabs > button:not(:last-child) {
-  border-right: 1px solid var(--ui-line);
+.adminCard > .adminTabs > button::before {
+  content: '';
+  flex: 0 0 17px;
+  height: 17px;
+  width: 17px;
+  background: currentColor;
+  mask: var(--nav-icon) center/contain no-repeat;
 }
-
+.adminCard > .adminTabs > button:hover:not(:disabled) { background: var(--ui-surface-raised); color: var(--ui-text); }
 .adminCard > .adminTabs > button[aria-current='page'] {
-  background: linear-gradient(var(--ui-orange-top), var(--ui-orange-bottom));
-  color: #fff;
+  background: var(--ui-orange);
+  border-color: var(--ui-orange-edge);
+  color: #15232e;
 }
+
+/* Піктограми навігації у єдиному SVG-стилі. */
+.adminTabs > button[data-icon="players"] { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%223%22%2F%3E%3Cpath%20d%3D%22M4%2021v-3a8%208%200%200%201%2016%200v3%22%2F%3E%3C%2Fsvg%3E"); }
+.adminTabs > button[data-icon="presence"] { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h4l3-7%204%2014%203-7h4%22%2F%3E%3C%2Fsvg%3E"); }
+.adminTabs > button[data-icon="reports"] { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%202%2020h20L12%203zM12%209v5m0%203v1%22%2F%3E%3C%2Fsvg%3E"); }
+.adminTabs > button[data-icon="maps"] { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%206%206-3%206%203%206-3v15l-6%203-6-3-6%203zM9%203v15m6-12v15%22%2F%3E%3C%2Fsvg%3E"); }
+.adminTabs > button[data-icon="moderation"] { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%208%203v6c0%205-8%209-8%209s-8-4-8-9V6zM9%2012l2%202%204-5%22%2F%3E%3C%2Fsvg%3E"); }
+.adminTabs > button[data-icon="gifts"] { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%208h18v5H3zM5%2013v8h14v-8M12%208v13m0-13H8a3%203%200%201%201%203-3l1%203zm0%200h4a3%203%200%201%200-3-3z%22%2F%3E%3C%2Fsvg%3E"); }
+.adminTabs > button[data-icon="coins"] { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M9%207v10m6-10-6%205%206%205%22%2F%3E%3C%2Fsvg%3E"); }
+.adminTabs > button[data-icon="notifications"] { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2017h14l-2-3V9a5%205%200%200%200-10%200v5zM10%2020h4%22%2F%3E%3C%2Fsvg%3E"); }
+.adminTabs > button[data-icon="maintenance"] { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%205a5%205%200%200%200-6-2l3%203-3%203-3-3a5%205%200%200%200%206%206l7%207a2%202%200%200%200%203-3l-7-7z%22%2F%3E%3C%2Fsvg%3E"); }
 
 #admin146 button:focus {
   outline: none;
@@ -942,45 +962,22 @@
   border-color: var(--ui-line-strong);
 }
 
-@media (max-width: 930px) {
-  .adminCard > .adminTabs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .adminCard > .adminTabs > button:nth-child(n + 4) {
-    border-top: 1px solid var(--ui-line);
-  }
-
-  .adminCard > .adminTabs > button:nth-child(3n) {
-    border-right: 0;
-  }
-
+@media (max-width: 1100px) {
+  .adminCard > .adminTabs > button { flex-direction: column; gap: 4px; }
 }
-
-@media (max-width: 480px) {
-  .adminCard > .adminTabs > button {
-    font-size: var(--type-caption);
-    min-height: 38px;
-    padding: var(--ui-space-xs);
-  }
-
+@media (max-width: 760px) {
+  .adminCard > .adminTabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 5px; }
+  .adminCard > .adminTabs > button { flex-direction: row; min-height: 35px; font-size: 12px; }
+  .adminBody { padding: 8px; gap: 8px; grid-template-columns: 1fr; grid-template-rows: minmax(155px, 42%) minmax(0, 1fr); }
+  .adminList, .adminDetail { padding: 10px; }
+  .adminReportPane { padding: 12px; }
+  .adminPresenceTotals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-
 @media (max-height: 560px) {
-  .adminBackdrop {
-    padding: var(--ui-space-6) var(--ui-space-sm);
-  }
-
-  .adminCard > .adminTabs > button {
-    min-height: 34px;
-  }
-
-  .adminCard > .adminHead {
-    padding: var(--ui-space-sm) var(--ui-space-md);
-  }
-
+  .adminHead { min-height: 46px; padding-block: 4px; }
+  .adminBrand img { height: 36px; }
+  .adminCard > .adminTabs > button { min-height: 32px; }
 }
-
 .notificationAdminPane {
   display: grid;
   align-content: start;
@@ -996,8 +993,9 @@
   width: 100%;
   margin: 0;
   padding: var(--ui-space-lg);
-  background: var(--ui-surface-input);
+  background: var(--ui-surface-panel);
   border: 1px solid var(--ui-line-subtle);
+  border-radius: var(--card-radius);
 }
 
 .notificationAdminField {
@@ -1353,4 +1351,32 @@ textarea.notificationAdminInput, .adminBackdrop textarea.notificationAdminInput 
 
 #modal .notificationFeedbackForm button.primary {
   min-height:36px;
+}
+
+/* Компонування редактора оголошень та списків модерації. */
+.notificationAdminEditorLayout {
+  grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 14px;
+}
+.notificationAdminEditorLayout .notificationAdminForm,
+.notificationAdminEditorLayout .notificationAdminHistory { min-width: 0; }
+.notificationAdminTabs { margin-bottom: 0; }
+.notificationFeedbackToolbar { justify-content: flex-end; }
+.adminMapReview .field-grid { grid-template-columns: minmax(150px, 210px) minmax(0, 1fr); }
+.adminReportItem, .adminAppealItem, .adminBlockedRow { border-radius: var(--card-radius); background: var(--ui-surface-panel); }
+.adminReportPane > .adminUiState { min-height: 180px; align-content: center; }
+.adminDetail .adminModerate { padding: 14px; border: 1px solid var(--ui-line-subtle); border-radius: var(--card-radius); background: var(--ui-surface-input); }
+.adminDetail .adminModerate > button { justify-self: start; }
+.adminDetail .adminSectionTitle { margin: 12px 0; font-size: 16px; }
+.adminBackdrop :is(input, textarea, select, button) { font-family: var(--game-font); letter-spacing: 0; }
+.adminBackdrop textarea { resize: vertical; }
+.adminBackdrop .adminPrimary { color: #14212d; }
+@media(max-width: 900px) {
+  .notificationAdminEditorLayout { grid-template-columns: 1fr; }
+}
+@media(max-width: 620px) {
+  .adminMapReview .field-grid { grid-template-columns: 1fr; }
+  .adminPresenceRow { grid-template-columns: 36px minmax(0, 1fr) auto; }
+  .adminPresenceRow button { grid-column: 2 / -1; width: auto; justify-self: end; }
 }

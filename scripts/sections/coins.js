@@ -43,7 +43,7 @@ const field = (label, input) => {
   return n;
 };
 window.renderAdminCoins = async pane => {
-  pane.replaceChildren(el('h3', 'adminGiftListTitle', tr('Manage Kubcoins by player ID', 'Керування кубкоїнами за ID')));
+  pane.replaceChildren();
   const form = el('form', 'adminGiftForm adminCoinForm255'),
     id = el('input', 'ui-gifts-id-input'),
     amount = el('input', 'ui-gifts-amount-input'),
@@ -55,8 +55,8 @@ window.renderAdminCoins = async pane => {
     wallet = el('div', 'adminCoinValue255');
   form.noValidate = true;
   id.inputMode = amount.inputMode = 'numeric';
-  id.placeholder = tr('Enter player ID', 'Введіть ID гравця');
-  amount.placeholder = tr('Enter amount', 'Введіть кількість');
+  id.placeholder = '';
+  amount.placeholder = '';
   amount.value = '10';
   id.autocomplete = amount.autocomplete = 'off';
   wallet.append(art('giftCoin', 'assets/ui/kubcoin.webp'), value);
@@ -85,7 +85,7 @@ window.renderAdminCoins = async pane => {
   const show = n => {
     balance = n;
     value.textContent = formatKubcoins255(n);
-    exact.textContent = n >= 1000 ? tr('Exact balance: ', 'Точний баланс: ') + n.toLocaleString(gameLanguage === 'uk' ? 'uk-UA' : gameLanguage === 'en' ? 'en-US' : gameLanguage) : '';
+    exact.textContent = '';
   };
   const problem = e => ({
     insufficient_funds: tr('The player does not have enough Kubcoins', 'Недостатньо кубкоїнів у гравця'),

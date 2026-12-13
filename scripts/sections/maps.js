@@ -67,7 +67,10 @@ export async function render(ctx, e) {
           details.replaceChildren(meta(err.message));
         }
       };
-      return item(r.title, '#' + r.id + ' · ' + val(r.nickname) + ' · ' + r.status + ' · V' + r.revision, msg(r.description), more, f, button('Видалити заявку', () => action('maps', {
+      const review = el('details', 'adminMapReview');
+      review.append(el('summary', '', 'Рішення'), f);
+      const status = ({pending:'На розгляді', accepted:'Прийнято', rejected:'Відхилено', changes_requested:'Потрібні зміни'})[r.status] || r.status;
+      return item(r.title, '#' + r.id + ' · ' + val(r.nickname) + ' · ' + status + ' · V' + r.revision, msg(r.description), more, review, button('Видалити заявку', () => action('maps', {
         action: 'delete',
         id: Number(r.id),
         revision: Number(r.revision)

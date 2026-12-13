@@ -7,8 +7,10 @@ button,input,textarea,select {
 }
 
 button {
-  font-weight:500;
-  min-height:35px;
+  font-weight:600;
+  min-height:36px;
+  letter-spacing:0;
+  text-align:center;
 }
 
 button:hover:not(:disabled) {
@@ -46,7 +48,7 @@ textarea {
 label {
   display:grid;
   gap:6px;
-  color:var(--muted);
+  color:var(--ui-text-secondary);
   font-size:13px;
   font-weight:500;
 }
@@ -82,6 +84,8 @@ label {
 
 .card h2 {
   margin-bottom:3px;
+  font-size:18px;
+  font-weight:600;
 }
 
 .grid {
@@ -274,77 +278,6 @@ details[open] summary {
   outline-offset: 2px;
 }
 
-/* Лише адаптація до окремої сторінки: без декоративних написів, сайдбара і зайвих проміжків. */
-.adminBackdrop {
-  padding:0;
-  background:var(--ui-surface-deep);
-  display:block
-}
-
-.adminCard {
-  width:100%;
-  height:100%;
-  max-height:100%;
-  border:0;
-  border-radius:0;
-  box-shadow:none
-}
-
-.adminHead {
-  padding:10px 18px;
-  min-height:58px;
-  gap:12px
-}
-
-.adminHead h2 {
-  margin:0;
-  font-size:var(--type-heading);
-  font-weight:600
-}
-
-.adminHead .adminBrand {
-  display:flex;
-  align-items:center;
-  gap:12px
-}
-
-.adminBrand img {
-  width:82px;
-  height:42px;
-  object-fit:contain
-}
-
-.adminCard>.adminTabs {
-  grid-template-columns:repeat(9,minmax(0,1fr))
-}
-
-.adminCard>.adminTabs>button {
-  min-height:40px;
-  font-size:var(--type-body)
-}
-
-.adminReportPane {
-  padding:16px;
-  overflow:auto
-}
-
-.adminList,.adminDetail {
-  padding:16px
-}
-
-.adminBackdrop button {
-  font-weight:600
-}
-
-.adminBackdrop .adminPrimary {
-  color:var(--ui-text)
-}
-
-.adminBackdrop button:focus-visible {
-  outline:1px solid var(--ui-orange);
-  outline-offset:-2px
-}
-
 .adminNotice:empty {
   display:none
 }
@@ -439,7 +372,7 @@ details[open] summary {
   background:var(--ui-orange);
   font-weight:600;
   border:1px solid var(--ui-orange-edge);
-  color:#fff
+  color:#15232e
 }
 
 .login-card input {
@@ -474,13 +407,3 @@ details[open] summary {
   font-variant-numeric:tabular-nums
 }
 
-@media(max-width:1000px) {
-  .adminCard>.adminTabs {
-    grid-template-columns:repeat(3,minmax(0,1fr))
-  }
-
-  .adminHead {
-    padding:8px 12px
-  }
-
-}

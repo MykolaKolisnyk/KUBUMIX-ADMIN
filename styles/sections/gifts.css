@@ -842,3 +842,23 @@
   grid-template-columns:minmax(0,1fr) auto;
   align-items:center;
 }
+
+/* Список подарунків відкривається першим; редактор має власну ширину й компактні теми. */
+.adminBackdrop .adminGiftEditor {
+  width: min(1060px, 100%);
+  margin: 0 auto;
+  padding: 18px;
+  border-radius: var(--card-radius);
+  background: var(--ui-surface-panel);
+}
+.adminGiftCampaignView { display: grid; gap: 12px; }
+.adminBackdrop .adminGiftThemes { grid-template-columns: repeat(auto-fit, minmax(106px, 1fr)); gap: 7px; }
+.adminBackdrop .adminGiftTheme { min-height: 82px; padding: 6px; }
+.adminGiftThemeArt { width: 48px; height: 48px; }
+.adminBackdrop .adminGiftEditor > button[type="submit"] { justify-self: end; min-width: 180px; }
+.adminBackdrop .adminGiftCampaign { background: var(--ui-surface-panel); grid-template-columns: 68px minmax(0, 1fr) auto; padding: 12px; }
+.adminBackdrop .adminGiftCampaignArt { width: 68px; height: 68px; }
+@media(max-width: 620px) {
+  .adminBackdrop .adminGiftCampaign { grid-template-columns: 54px minmax(0, 1fr); }
+  .adminBackdrop .adminGiftCampaign > button { grid-column: 2; justify-self: end; }
+}
