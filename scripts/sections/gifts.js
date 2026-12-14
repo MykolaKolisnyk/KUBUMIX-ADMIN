@@ -1,6 +1,6 @@
 // Оригінальний редактор подарунків V230: оформлення, 12 мов, нагороди, період, одержувачі та кампанії.
-import { GIFT_CATALOG } from "../data/gift-catalog.js";
-import { THEME_TRANSLATIONS } from "../data/gift-translations.js";
+import { GIFT_CATALOG } from "../data/gift-catalog.js?v=9";
+import { THEME_TRANSLATIONS } from "../data/gift-translations.js?v=9";
 const gameLanguage = 'uk',
   localizedGameText = (en, uk) => uk,
   GAME_VERSION = '2.0.540';
@@ -27,7 +27,6 @@ const groups = {
   battlecards: ['battlecard'],
   sprays: ['spray'],
   premium: ['premium'],
-  map_slot: ['map_slot']
 };
 const labels = {
   weapons: 'Зброя',
@@ -37,7 +36,6 @@ const labels = {
   battlecards: 'Бойові картки',
   sprays: 'Спреї',
   premium: 'Преміум',
-  map_slot: 'Слоти карт'
 };
 const rewardName = id => id.startsWith('premium:') ? 'Преміум — ' + id.split(':')[1] + ' дн.' : id.split(':').slice(1).join(' / ').toUpperCase();
 const shopView187 = {
@@ -93,7 +91,6 @@ const themes = Object.freeze({
   legendary: ['Legendary gift', 'Легендарний подарунок', 'A legendary gift selected especially for you by KUBUMIX.', 'Легендарний подарунок, обраний для Вас від KUBUMIX.'],
   mystery: ['Mystery gift', 'Таємничий подарунок', 'A mysterious surprise from KUBUMIX. Open it to discover your reward!', 'Таємничий сюрприз від KUBUMIX. Відкрийте й отримайте нагороду!'],
   player_birthday: ['Birthday gift', 'Подарунок до Дня народження', 'Happy Birthday! Wishing you happiness and unforgettable adventures.', 'З Днем народження! Бажаємо щастя та незабутніх пригод.'],
-  map_creator: ['Map creator gift', 'Подарунок творцю карт', 'Thank you for creating maps and making KUBUMIX more exciting.', 'Дякуємо за створення карт і розвиток KUBUMIX.'],
   playtester: ['Playtester gift', 'Подарунок тестувальнику', 'Thank you for testing the game and helping us improve it.', 'Дякуємо за тестування гри та допомогу в її покращенні.'],
   event: ['Event gift', 'Подарунок за подію', 'Thank you for joining the KUBUMIX event. Enjoy your reward!', 'Дякуємо за участь у події KUBUMIX. Отримайте нагороду!'],
   elite: ['Elite gift', 'Елітний подарунок', 'A special elite gift from the KUBUMIX administration.', 'Особливий елітний подарунок від адміністрації KUBUMIX.']
@@ -126,7 +123,6 @@ const rewardCatalog = () => [...catalogMap.values()];
 const gearName = id => {
   const i = catalogMap.get(id);
   if (id.startsWith('premium:')) return tr('Premium', 'Преміум') + ' — ' + id.split(':')[1] + ' ' + tr('days', 'дн.');
-  if (id.startsWith('map_slot:')) return tr('Map slot', 'Слот карти') + ' ' + id.split(':')[1];
   try {
     return rewardName(id);
   } catch {

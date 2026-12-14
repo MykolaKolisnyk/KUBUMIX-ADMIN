@@ -61,7 +61,7 @@ const loadStyle = id => {
   const p = new Promise((resolve, reject) => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = 'styles/sections/' + id + '.css?v=8';
+    link.href = 'styles/sections/' + id + '.css?v=9';
     link.onload = resolve;
     link.onerror = () => {
       styles.delete(id);
@@ -83,7 +83,7 @@ window.loadAdminSection = async (id, pane, onUnread) => {
   pane.replaceChildren(window.uiState('loading', 'Завантаження'));
   const fresh = e => authenticated() && pane.isConnected && !pane.hidden && epochs.get(pane) === e;
   try {
-    const [mod] = await Promise.all([import('../sections/' + id + '.js?v=8'), loadStyle(id)]);
+    const [mod] = await Promise.all([import('../sections/' + id + '.js?v=9'), loadStyle(id)]);
     if (!fresh(epoch)) return;
     if (['gifts', 'coins', 'notifications'].includes(id)) {
       pane.replaceChildren();
@@ -163,7 +163,7 @@ $('loginForm').onsubmit = async e => {
   $('loginError').textContent = '';
   try {
     await login($('key').value.trim());
-    await import('./panel.js?v=8');
+    await import('./panel.js?v=9');
     $('key').value = '';
     $('login').hidden = true;
     window.openAdminPanel();

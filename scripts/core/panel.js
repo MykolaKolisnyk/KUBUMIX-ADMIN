@@ -208,9 +208,6 @@
       playersTab = btn(tr('Players', 'Гравці'), () => view(false)),
       reportsTab = btn(tr('Reports', 'Скарги'), () => view(true)),
       reportPane = el('section', 'adminReportPane');
-    const mapsTab = btn(tr('Maps', 'Карти'), () => view('maps')),
-      mapsPane = el('section', 'adminReportPane');
-    mapsPane.hidden = true;
     const appealsTab = btn(tr('AIRMIX', 'AIRMIX'), () => view('blocked')),
       appealsPane = el('section', 'adminReportPane');
     appealsPane.hidden = true;
@@ -237,12 +234,12 @@
     maintenancePane.hidden = true;
     // Іконки вкладок — декоративні; підпис залишається доступним і не дублюється.
     for (const [tab, icon] of [[playersTab, 'players'], [presenceTab, 'presence'], [reportsTab, 'reports'],
-      [mapsTab, 'maps'], [appealsTab, 'moderation'], [giftsTab, 'gifts'], [coinsTab, 'coins'],
+      [appealsTab, 'moderation'], [giftsTab, 'gifts'], [coinsTab, 'coins'],
       [notificationAnnouncementsTab, 'notifications'], [maintenanceTab, 'maintenance']]) tab.dataset.icon = icon;
-    tabs.append(playersTab, presenceTab, reportsTab, mapsTab, appealsTab, giftsTab, coinsTab, notificationAnnouncementsTab, maintenanceTab);
+    tabs.append(playersTab, presenceTab, reportsTab, appealsTab, giftsTab, coinsTab, notificationAnnouncementsTab, maintenanceTab);
     tabs.setAttribute('aria-label', tr('Administration sections', 'Розділи адміністрування'));
     head.insertBefore(tabs, logout);
-    card.append(presencePane, reportPane, mapsPane, blockNav, blockedPane, appealsPane, giftsPane, coinsPane, notificationAnnouncementsPane, maintenancePane);
+    card.append(presencePane, reportPane, blockNav, blockedPane, appealsPane, giftsPane, coinsPane, notificationAnnouncementsPane, maintenancePane);
     reportPane.hidden = true;
     playersTab.classList.add('active');
     playersTab.setAttribute('aria-current', 'page');
@@ -262,7 +259,7 @@
         notificationAnnouncementsTab.textContent = tr('Notifications', 'Сповіщення') + (n ? ' (' + n + ')' : '');
       });
       window.closeGiftCalendar?.();
-      const sections = new Map([[false, playersTab], [true, reportsTab], ['presence', presenceTab], ['maps', mapsTab], ['blocked', appealsTab], ['appeals', appealsTab], ['gifts', giftsTab], ['coins', coinsTab], ['notifications', notificationAnnouncementsTab], ['maintenance', maintenanceTab]]);
+      const sections = new Map([[false, playersTab], [true, reportsTab], ['presence', presenceTab], ['blocked', appealsTab], ['appeals', appealsTab], ['gifts', giftsTab], ['coins', coinsTab], ['notifications', notificationAnnouncementsTab], ['maintenance', maintenanceTab]]);
       const activeTab = sections.get(show) || playersTab;
       for (const button of tabs.querySelectorAll('button')) {
         if (button === activeTab) button.setAttribute('aria-current', 'page');else button.removeAttribute('aria-current');
@@ -272,7 +269,6 @@
       presenceTab.classList.toggle('active', show === 'presence');
       if (show === 'presence') refreshPresence(true);else if (!show) refreshPresence();
       reportPane.hidden = show !== true;
-      mapsPane.hidden = show !== 'maps';
       appealsPane.hidden = show !== 'appeals';
       giftsPane.hidden = show !== 'gifts';
       coinsPane.hidden = show !== 'coins';
@@ -285,9 +281,7 @@
       appealSwitch.classList.toggle('active', show === 'appeals');
       playersTab.classList.toggle('active', !show);
       reportsTab.classList.toggle('active', show === true);
-      mapsTab.classList.toggle('active', show === 'maps');
       if (show === true) loadReports();
-      if (show === 'maps') loadMaps();
       if (show === 'appeals') loadAppeals();
       if (show === 'gifts') window.loadAdminSection('gifts', giftsPane);
       if (show === 'coins') window.loadAdminSection('coins', coinsPane);
@@ -475,7 +469,7 @@
             comment.rows = 3;
             comment.placeholder = tr('Comment on your decision', 'Коментар до рішення');
             comment.setAttribute('aria-label', comment.placeholder);
-            const actions = el('div', 'adminMapActions'),
+            const actions = el('div', 'adminAppealActions'),
               message = el('p', 'adminNotice');
             const decide = async decision => {
               if (mutating) return;
@@ -533,17 +527,12 @@
         }));
       }
     }
-    // Передає відкриття заявок карт окремому модулю.
-    function loadMaps() {
-      window.loadAdminSection('maps', mapsPane);
-    }
     const api = () => window.accountService;
     const presenceLabel = mode => ({
       menu: tr('Main menu', 'Головне меню'),
       online: tr('Online battle', 'Онлайн-бій'),
       offline: tr('Offline battle', 'Офлайн-бій'),
       range: tr('Training range', 'Полігон'),
-      editor: tr('Map editor', 'Редактор карт'),
       away: tr('Not connected', 'Не в мережі')
     })[mode] || tr('Unknown', 'Невідомо');
     let presenceStatuses = {},
