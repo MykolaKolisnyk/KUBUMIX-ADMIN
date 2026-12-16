@@ -1,8 +1,0 @@
-.taskAdmin{display:grid;gap:16px;padding:14px}
-.taskAdminToday,.taskAdminEditor,.taskAdminList{padding:14px;background:#182630;border:1px solid #3b4b58;border-radius:6px}
-.taskAdminForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end}
-.taskAdminField{display:grid;gap:5px;min-width:0}
-.taskAdminField :is(input,select){min-width:0;width:100%}
-.taskAdminField input[type=checkbox]{width:20px}
-.taskAdminRow{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #3b4b58;flex-wrap:wrap}
-.taskAdminRow>div{flex:1}

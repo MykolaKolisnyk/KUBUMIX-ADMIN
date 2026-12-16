@@ -25,14 +25,16 @@ export async function api(op, payload = {}) {
   const k = key,
     g = generation;
   if (!k) throw Error('Увійдіть до панелі');
-  const taskOp = op.startsWith('tasks.');
-  const r = await fetch(taskOp ? ENDPOINT.replace('admin-console','daily-tasks') : ENDPOINT, {
+  const r = await fetch(ENDPOINT, {
     method: 'POST',
     headers: {
       Authorization: 'Bearer ' + k,
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify(taskOp ? {action:'admin',op:op.slice(6),data:payload} : {op,payload}),
+    body: JSON.stringify({
+      op,
+      payload
+    }),
     cache: 'no-store',
     credentials: 'omit',
     signal: AbortSignal.timeout(25000)
