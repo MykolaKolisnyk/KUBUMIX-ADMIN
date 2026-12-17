@@ -208,7 +208,7 @@
       playersTab = btn(tr('Players', 'Гравці'), () => view(false)),
       reportsTab = btn(tr('Reports', 'Скарги'), () => view(true)),
       reportPane = el('section', 'adminReportPane');
-    const appealsTab = btn(tr('AIRMIX', 'AIRMIX'), () => view('blocked')),
+    const appealsTab = btn(tr('Bans', 'Блокування'), () => view('blocked')),
       appealsPane = el('section', 'adminReportPane');
     appealsPane.hidden = true;
     const giftsTab = btn(tr('Gifts', 'Подарунки'), () => view('gifts')),
