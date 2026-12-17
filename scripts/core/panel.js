@@ -371,7 +371,7 @@
           const people = el('div', 'adminReportPeople');
           for (const [label, name, id] of [[tr('Reporter', 'Хто поскаржився'), item.reporterName, item.reporterId], [tr('Reported player', 'На кого скарга'), item.targetName, item.targetId]]) {
             const block = el('div', 'ui-adminPanel-loadReports-block-div');
-            block.append(el('small', 'ui-adminPanel-loadReports-block-small', label), el('strong', 'ui-adminPanel-loadReports-block-strong', name), el('span', 'ui-adminPanel-loadReports-block-span', id == null ? tr('Guest', 'Гість') : 'ID ' + id));
+            block.append(el('small', 'ui-adminPanel-loadReports-block-small', label), el('strong', 'ui-adminPanel-loadReports-block-strong', name), el('span', 'ui-adminPanel-loadReports-block-span', id == null ? '—' : 'ID ' + id));
             if (id != null) {
               const inspect = btn(tr('Open account', 'Відкрити акаунт'), () => openAdminPlayer536(id));
               block.append(inspect);
@@ -603,11 +603,11 @@
     function paintPresenceStatuses() {
       for (const node of body.querySelectorAll('[data-presence-id]')) applyPresence(node, node.dataset.presenceId);
     }
-    // Відображає підключених гравців і гостей за відповіддю сервера.
+    // Відображає авторизованих гравців за відповіддю сервера.
     function renderLive(r) {
       liveTotals.replaceChildren();
       const total = el('div', 'adminPresenceTotal');
-      total.append(el('strong', '', String(r.total)), el('span', '', tr('In game now', 'Зараз у грі')), el('small', '', tr('Guests: ', 'Гостей: ') + r.guests));
+      total.append(el('strong', '', String(r.total)), el('span', '', tr('In game now', 'Зараз у грі')));
       liveTotals.append(total);
       for (const mode of ['menu', 'online', 'offline', 'range', 'editor']) {
         const tile = el('div', 'adminPresenceCount');
@@ -623,9 +623,9 @@
         const entry = el('div', 'adminPresenceRow'),
           info = el('div', 'adminPlayer'),
           badge = el('span', 'adminPresenceBadge ' + p.mode, presenceLabel(p.mode));
-        info.append(el('strong', '', p.nickname), el('small', '', p.playerId == null ? tr('Guest', 'Гість') : '#' + p.playerId + ', Lvl ' + p.level), badge);
-        entry.append(window.makePlayerAvatar(p.nickname, p.playerId === 1, false, p.playerId == null), info, el('small', 'adminPresenceTime', date(p.seenAt)));
-        if (p.playerId != null) entry.append(btn(tr('Account', 'Акаунт'), () => openAdminPlayer536(p.playerId)));
+        info.append(el('strong', '', p.nickname), el('small', '', '#' + p.playerId + ', Lvl ' + p.level), badge);
+        entry.append(window.makePlayerAvatar(p.nickname, p.playerId === 1, false, false), info, el('small', 'adminPresenceTime', date(p.seenAt)));
+        entry.append(btn(tr('Account', 'Акаунт'), () => openAdminPlayer536(p.playerId)));
         liveResults.append(entry);
       }
       livePrev.disabled = liveOffset === 0;
@@ -657,7 +657,7 @@
         if (!Array.isArray(r.players) || !r.statuses || !Number.isFinite(r.total)) throw Error('invalid_response');
         presenceKnown = true;
         presenceStatuses = r.statuses;
-        presenceSummary.replaceChildren(el('strong', '', tr('In game now: ', 'Зараз у грі: ') + r.total), el('small', '', tr('Guests: ', 'Гостей: ') + r.guests));
+        presenceSummary.replaceChildren(el('strong', '', tr('In game now: ', 'Зараз у грі: ') + r.total));
         paintPresenceStatuses();
         if (currentLive()) renderLive(r);
       } catch (e) {
@@ -739,7 +739,7 @@
       heading.append(window.makePlayerAvatar(p.nickname, p.playerId === 1, false), el('h3', 'ui-adminPanel-select-heading-h3', p.nickname || '—'), el('span', 'adminBadge', '#' + p.playerId));
       right.append(heading);
       const meta = el('div', 'adminMeta');
-      for (const [a, b] of [[tr('Level', 'Рівень'), p.level], [tr('Experience', 'Досвід'), p.xp + ' XP'], [tr('Created', 'Створено'), date(p.createdAt)], [tr('Status', 'Статус'), p.blocked ? tr('Blocked', 'Заблоковано') : tr('Account active', 'Акаунт активний')]]) {
+      for (const [a, b] of [[tr('Platform', 'Платформа'), ({itch:'itch.io',gamejolt:'Game Jolt',playgama:'Playgama',y8:'Y8'})[p.provider] || p.provider || '—'], [tr('Platform name', 'Ім’я на платформі'), p.platformName || '—'], [tr('Level', 'Рівень'), p.level], [tr('Experience', 'Досвід'), p.xp + ' XP'], [tr('Created', 'Створено'), date(p.createdAt)], [tr('Status', 'Статус'), p.blocked ? tr('Blocked', 'Заблоковано') : tr('Account active', 'Акаунт активний')]]) {
         const item = el('div', 'ui-adminPanel-select-item-div');
         item.append(el('small', 'ui-adminPanel-select-item-small', a), el('strong', 'ui-adminPanel-select-item-strong', String(b ?? '—')));
         meta.append(item);
