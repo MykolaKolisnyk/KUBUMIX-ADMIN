@@ -1,83 +1,11 @@
 // Інтерфейс адміністратора та перевірка прав доступу.
 
 'use strict';
+import { tr, raw362, el, btn, date } from './panel-ui.js?v=10';
+import { adminConfirm, cancelAdminConfirmation } from './confirmation.js?v=10';
 
 (() => {
-  const tr = (en, uk) => document.documentElement.lang === 'uk' ? uk : en;
-  const raw362 = (node, value) => {
-    if (value) node.dataset.noTranslate = '';
-    return node;
-  };
-  const el = (tag, cls = '', text = '') => {
-    const n = document.createElement(tag);
-    n.className = cls || 'admin' + tag[0].toUpperCase() + tag.slice(1);
-    if (text) n.textContent = text;
-    return n;
-  };
-  const btn = (text, fn, cls = '') => {
-    const n = el('button', cls, text);
-    n.type = 'button';
-    n.onclick = fn;
-    return n;
-  };
-  let pendingConfirm = null;
-  window.adminConfirm = (message, labels = {}) => {
-    if (pendingConfirm) return Promise.resolve(false);
-    window.closeGiftCalendar?.();
-    return new Promise(resolve => {
-      const host = document.querySelector('.adminBackdrop') || document.body,
-        focus = document.activeElement;
-      const layer = el('div', 'adminConfirmLayer'),
-        box = el('section', 'adminConfirmBox'),
-        title = el('h3', 'ui-adminPanel-title-h3', labels.title || tr('Confirm action', 'Підтвердження дії')),
-        desc = el('p', 'ui-adminPanel-desc-p', message),
-        row = el('div', 'adminConfirmActions');
-      box.setAttribute('role', 'alertdialog');
-      box.setAttribute('aria-modal', 'true');
-      title.id = 'adminConfirmTitle';
-      desc.id = 'adminConfirmMessage';
-      box.setAttribute('aria-labelledby', title.id);
-      box.setAttribute('aria-describedby', desc.id);
-      const finish = ok => {
-        if (pendingConfirm !== finish) return;
-        pendingConfirm = null;
-        document.removeEventListener('keydown', keys, true);
-        layer.remove();
-        focus?.focus?.();
-        resolve(ok);
-      };
-      const cancel = btn(labels.cancel || tr('Cancel', 'Скасувати'), () => finish(false)),
-        okay = btn(labels.ok || tr('Confirm', 'Підтвердити'), () => finish(true), 'adminPrimary');
-      function keys(e) {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          finish(false);
-        } else if (e.key === 'Tab') {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          (document.activeElement === cancel ? okay : cancel).focus();
-        }
-      }
-      pendingConfirm = finish;
-      row.append(cancel, okay);
-      box.append(title, desc, row);
-      layer.append(box);
-      host.append(layer);
-      layer.addEventListener('pointerdown', e => {
-        if (e.target === layer) finish(false);
-      });
-      document.addEventListener('keydown', keys, true);
-      cancel.focus();
-    });
-  };
-  const date = x => {
-    const d = new Date(x);
-    return x && Number.isFinite(+d) ? d.toLocaleString(document.documentElement.lang === 'uk' ? 'uk-UA' : 'en-GB', {
-      dateStyle: 'medium',
-      timeStyle: 'short'
-    }) : '—';
-  };
+  window.adminConfirm = adminConfirm;
   let presenceTimer = 0,
     panel = null,
     version = 0,
@@ -93,7 +21,7 @@
     if (mutating) return;
     clearInterval(presenceTimer);
     presenceTimer = 0;
-    pendingConfirm?.(false);
+    cancelAdminConfirmation();
     window.closeGiftCalendar?.();
     version++;
     detailVersion++;
@@ -739,7 +667,7 @@
       heading.append(window.makePlayerAvatar(p.nickname, p.playerId === 1, false), el('h3', 'ui-adminPanel-select-heading-h3', p.nickname || '—'), el('span', 'adminBadge', '#' + p.playerId));
       right.append(heading);
       const meta = el('div', 'adminMeta');
-      for (const [a, b] of [[tr('Platform', 'Платформа'), ({itch:'itch.io',gamejolt:'Game Jolt',playgama:'Playgama',y8:'Y8'})[p.provider] || p.provider || '—'], [tr('Platform name', 'Ім’я на платформі'), p.platformName || '—'], [tr('Level', 'Рівень'), p.level], [tr('Experience', 'Досвід'), p.xp + ' XP'], [tr('Created', 'Створено'), date(p.createdAt)], [tr('Status', 'Статус'), p.blocked ? tr('Blocked', 'Заблоковано') : tr('Account active', 'Акаунт активний')]]) {
+      for (const [a, b] of [[tr('Platform', 'Платформа'), ({itch:'itch.io',gamejolt:'Game Jolt',y8:'Y8'})[p.provider] || p.provider || '—'], [tr('Platform name', 'Ім’я на платформі'), p.platformName || '—'], [tr('Level', 'Рівень'), p.level], [tr('Experience', 'Досвід'), p.xp + ' XP'], [tr('Created', 'Створено'), date(p.createdAt)], [tr('Status', 'Статус'), p.blocked ? tr('Blocked', 'Заблоковано') : tr('Account active', 'Акаунт активний')]]) {
         const item = el('div', 'ui-adminPanel-select-item-div');
         item.append(el('small', 'ui-adminPanel-select-item-small', a), el('strong', 'ui-adminPanel-select-item-strong', String(b ?? '—')));
         meta.append(item);

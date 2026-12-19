@@ -163,7 +163,7 @@ $('loginForm').onsubmit = async e => {
   $('loginError').textContent = '';
   try {
     await login($('key').value.trim());
-    await import('./panel.js?v=9');
+    await import('./panel.js?v=10');
     $('key').value = '';
     $('login').hidden = true;
     window.openAdminPanel();
