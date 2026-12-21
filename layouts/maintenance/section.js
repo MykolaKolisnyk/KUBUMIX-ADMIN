@@ -1,5 +1,5 @@
 // Керує єдиним для всіх гравців режимом технічних робіт і його локалізованим повідомленням.
-import { el, button, node, int, field, form, submit } from '../core/ui.js';
+import { el, button, node, int, field, form, submit } from '../../scripts/core/ui.js';
 
 const languages = [
   ['uk', 'Українська'], ['en', 'English'], ['pl', 'Polski'], ['de', 'Deutsch'],

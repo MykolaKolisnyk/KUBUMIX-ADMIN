@@ -767,7 +767,7 @@
         recipient_player_id: p.playerId
       }).then(r => {
         if (n !== detailVersion || !walletCell.isConnected) return;
-        coinText.textContent = formatKubcoins255(r.balance);
+        coinText.textContent = formatKubcoins(r.balance);
         coinExact.textContent = '';
       }).catch(() => {
         if (n === detailVersion) coinText.textContent = '—';
