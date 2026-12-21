@@ -1,6 +1,6 @@
 // Пошук балансу, нарахування і списання кубкоїнів з ідемпотентним ключем запиту.
 const gameLanguage = "uk";
-const formatKubcoins255 = n => Number(n).toLocaleString("uk-UA");
+const formatKubcoins = n => Number(n).toLocaleString("uk-UA");
 const tr = (en, uk) => uk;
 const el = (tag, cls = '', txt = '') => {
   const n = document.createElement(tag);
@@ -84,7 +84,7 @@ window.renderAdminCoins = async pane => {
   };
   const show = n => {
     balance = n;
-    value.textContent = formatKubcoins255(n);
+    value.textContent = formatKubcoins(n);
     exact.textContent = '';
   };
   const problem = e => ({

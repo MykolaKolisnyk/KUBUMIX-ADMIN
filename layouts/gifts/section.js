@@ -1,6 +1,6 @@
 // Оригінальний редактор подарунків V230: оформлення, 12 мов, нагороди, період, одержувачі та кампанії.
-import { GIFT_CATALOG } from "../data/gift-catalog.js?v=9";
-import { THEME_TRANSLATIONS } from "../data/gift-translations.js?v=9";
+import { GIFT_CATALOG } from "./gift-catalog.js?v=10";
+import { THEME_TRANSLATIONS } from "./gift-translations.js?v=10";
 const gameLanguage = 'uk',
   localizedGameText = (en, uk) => uk,
   GAME_VERSION = '2.0.540';

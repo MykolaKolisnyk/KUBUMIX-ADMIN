@@ -51,7 +51,7 @@ window.makePlayerAvatar = (nickname, owner, _, guest) => {
   n.textContent = guest ? 'Г' : String(nickname || '?').slice(0, 2).toUpperCase();
   return n;
 };
-window.formatKubcoins255 = n => Number(n).toLocaleString('uk-UA');
+window.formatKubcoins = n => Number(n).toLocaleString('uk-UA');
 window.translateUiText = t => t === 'Technical maintenance' ? 'Технічні роботи' : t;
 const styles = new Map();
 // Завантажує CSS лише потрібної вкладки та повторно використовує вже завантажений файл.
@@ -61,7 +61,7 @@ const loadStyle = id => {
   const p = new Promise((resolve, reject) => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = 'styles/sections/' + id + '.css?v=9';
+    link.href = 'layouts/' + id + '/style.css?v=10';
     link.onload = resolve;
     link.onerror = () => {
       styles.delete(id);
@@ -83,7 +83,7 @@ window.loadAdminSection = async (id, pane, onUnread) => {
   pane.replaceChildren(window.uiState('loading', 'Завантаження'));
   const fresh = e => authenticated() && pane.isConnected && !pane.hidden && epochs.get(pane) === e;
   try {
-    const [mod] = await Promise.all([import('../sections/' + id + '.js?v=9'), loadStyle(id)]);
+    const [mod] = await Promise.all([import('../../layouts/' + id + '/section.js?v=10'), loadStyle(id)]);
     if (!fresh(epoch)) return;
     if (['gifts', 'coins', 'notifications'].includes(id)) {
       pane.replaceChildren();
@@ -163,7 +163,7 @@ $('loginForm').onsubmit = async e => {
   $('loginError').textContent = '';
   try {
     await login($('key').value.trim());
-    await import('./panel.js?v=9');
+    await import('./panel.js?v=10');
     $('key').value = '';
     $('login').hidden = true;
     window.openAdminPanel();
