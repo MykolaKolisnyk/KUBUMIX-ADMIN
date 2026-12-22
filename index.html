@@ -8,21 +8,25 @@
     <meta http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://vcfemeccohqyowkxrajv.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
     <title>KUBUMIX ADMIN</title>
-    <link rel="stylesheet" href="styles/base.css?v=10">
-    <link rel="stylesheet" href="styles/layout.css?v=10">
-    <link rel="stylesheet" href="styles/components.css?v=10">
-    <script type="module" src="scripts/core/app.js?v=10"></script>
+    <link rel="stylesheet" href="styles/base.css?v=11">
+    <link rel="stylesheet" href="styles/layout.css?v=11">
+    <link rel="stylesheet" href="styles/components.css?v=11">
+    <script type="module" src="scripts/core/app.js?v=11"></script>
   </head>
   <body>
-    <!-- Форма входу за серверним ключем. -->
+    <!-- Форма входу власника. -->
     <main id="login">
       <section class="login-card">
         <img class="login-logo" src="assets/brand/logo.webp" alt="KUBUMIX">
         <h1>Вхід</h1>
         <form id="loginForm">
           <label>
-            Секретний ключ
-            <input id="key" type="password" required autocomplete="off">
+            Нік
+            <input id="nickname" type="text" required autocomplete="username" maxlength="20">
+          </label>
+          <label>
+            Пароль
+            <input id="password" type="password" required autocomplete="current-password" maxlength="128">
           </label>
           <button type="submit">Увійти</button>
         </form>

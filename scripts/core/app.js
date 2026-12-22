@@ -1,11 +1,11 @@
-// Вхід за серверним ключем, сумісність API старої адмінпанелі та ліниве відкриття розділів.
-import { login, clearSession, authenticated, api } from './api.js';
+// Вхід власника за ніком та паролем, сумісність API старої адмінпанелі та ліниве відкриття розділів.
+import { login, logout, clearSession, authenticated, ownerProfile, api } from './api.js';
 const $ = id => document.getElementById(id);
 const service = {
   get canAdmin() {
     return authenticated();
   },
-  profile: null,
+  get profile() { return ownerProfile(); },
   admin: p => api('admin', p),
   adminReports: p => api('reports', p),
   adminAppeals: p => api('appeals', p),
@@ -61,7 +61,7 @@ const loadStyle = id => {
   const p = new Promise((resolve, reject) => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = 'layouts/' + id + '/style.css?v=10';
+    link.href = 'layouts/' + id + '/style.css?v=11';
     link.onload = resolve;
     link.onerror = () => {
       styles.delete(id);
@@ -83,7 +83,7 @@ window.loadAdminSection = async (id, pane, onUnread) => {
   pane.replaceChildren(window.uiState('loading', 'Завантаження'));
   const fresh = e => authenticated() && pane.isConnected && !pane.hidden && epochs.get(pane) === e;
   try {
-    const [mod] = await Promise.all([import('../../layouts/' + id + '/section.js?v=10'), loadStyle(id)]);
+    const [mod] = await Promise.all([import('../../layouts/' + id + '/section.js?v=11'), loadStyle(id)]);
     if (!fresh(epoch)) return;
     if (['gifts', 'coins', 'notifications'].includes(id)) {
       pane.replaceChildren();
@@ -148,13 +148,18 @@ window.loadAdminSection = async (id, pane, onUnread) => {
     }));
   }
 };
-window.logoutAdmin = () => {
+function showLogin(message = '') {
   window.closeAdminPanel?.();
-  clearSession();
-  $('key').value = '';
+  $('password').value = '';
   $('login').hidden = false;
-  $('loginError').textContent = '';
-  $('key').focus();
+  $('loginError').textContent = message;
+  $('nickname').focus();
+}
+window.addEventListener('admin-session-ended', () => showLogin('Сеанс завершено. Увійдіть знову.'));
+window.logoutAdmin = async () => {
+  const pending = logout();
+  showLogin();
+  try { await pending; } catch { $('loginError').textContent = 'Локальний сеанс закрито. Сервер не підтвердив вихід.'; }
 };
 $('loginForm').onsubmit = async e => {
   e.preventDefault();
@@ -162,13 +167,13 @@ $('loginForm').onsubmit = async e => {
   b.disabled = true;
   $('loginError').textContent = '';
   try {
-    await login($('key').value.trim());
-    await import('./panel.js?v=10');
-    $('key').value = '';
+    await login($('nickname').value.trim(), $('password').value);
+    await import('./panel.js?v=11');
+    $('password').value = '';
     $('login').hidden = true;
     window.openAdminPanel();
   } catch (err) {
-    clearSession();
+    await logout().catch(()=>{});
     $('login').hidden = false;
     $('loginError').textContent = err.message;
   } finally {
