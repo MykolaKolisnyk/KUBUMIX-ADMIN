@@ -624,7 +624,7 @@
           info = el('div', 'adminPlayer'),
           badge = el('span', 'adminPresenceBadge ' + p.mode, presenceLabel(p.mode));
         info.append(el('strong', '', p.nickname), el('small', '', '#' + p.playerId + ', Lvl ' + p.level), badge);
-        entry.append(window.makePlayerAvatar(p.nickname, p.playerId === 1, false, false), info, el('small', 'adminPresenceTime', date(p.seenAt)));
+        entry.append(window.makePlayerAvatar(p.nickname, p.isOwner === true, false, false), info, el('small', 'adminPresenceTime', date(p.seenAt)));
         entry.append(btn(tr('Account', 'Акаунт'), () => openAdminPlayer536(p.playerId)));
         liveResults.append(entry);
       }
@@ -712,7 +712,7 @@
             name = el('strong', 'ui-adminPanel-load-name-strong', p.nickname || '—'),
             sub = el('small', 'ui-adminPanel-load-sub-small', '#' + p.playerId + ', Lvl ' + p.level);
           identity.append(name, sub);
-          row.append(window.makePlayerAvatar(p.nickname, p.playerId === 1, false), identity);
+          row.append(window.makePlayerAvatar(p.nickname, p.isOwner === true, false), identity);
           if (p.blocked) row.append(el('span', 'adminBadge banned', tr('Blocked', 'Заблоковано')));
           const status = el('span', 'adminPresenceBadge');
           status.dataset.presenceId = String(p.playerId);
@@ -736,10 +736,10 @@
       const n = ++detailVersion;
       right.replaceChildren();
       const heading = el('div', 'adminPlayerHead');
-      heading.append(window.makePlayerAvatar(p.nickname, p.playerId === 1, false), el('h3', 'ui-adminPanel-select-heading-h3', p.nickname || '—'), el('span', 'adminBadge', '#' + p.playerId));
+      heading.append(window.makePlayerAvatar(p.nickname, p.isOwner === true, false), el('h3', 'ui-adminPanel-select-heading-h3', p.nickname || '—'), el('span', 'adminBadge', '#' + p.playerId));
       right.append(heading);
       const meta = el('div', 'adminMeta');
-      for (const [a, b] of [[tr('Platform', 'Платформа'), ({itch:'itch.io',gamejolt:'Game Jolt',playgama:'Playgama',y8:'Y8'})[p.provider] || p.provider || '—'], [tr('Platform name', 'Ім’я на платформі'), p.platformName || '—'], [tr('Level', 'Рівень'), p.level], [tr('Experience', 'Досвід'), p.xp + ' XP'], [tr('Created', 'Створено'), date(p.createdAt)], [tr('Status', 'Статус'), p.blocked ? tr('Blocked', 'Заблоковано') : tr('Account active', 'Акаунт активний')]]) {
+      for (const [a, b] of [[tr('Role', 'Роль'), p.isOwner ? tr('Owner', 'Власник') : tr('Player', 'Гравець')], [tr('Login', 'Нік для входу'), p.loginName || '—'], [tr('Level', 'Рівень'), p.level], [tr('Experience', 'Досвід'), p.xp + ' XP'], [tr('Created', 'Створено'), date(p.createdAt)], [tr('Status', 'Статус'), p.blocked ? tr('Blocked', 'Заблоковано') : tr('Account active', 'Акаунт активний')]]) {
         const item = el('div', 'ui-adminPanel-select-item-div');
         item.append(el('small', 'ui-adminPanel-select-item-small', a), el('strong', 'ui-adminPanel-select-item-strong', String(b ?? '—')));
         meta.append(item);
@@ -782,7 +782,7 @@
         ban.append(raw362(el('strong', 'ui-adminPanel-select-ban-strong', p.reason || tr('Reason not specified', 'Причину не зазначено')), p.reason), el('p', 'ui-adminPanel-select-ban-p', p.until ? tr('Until ', 'До ') + date(p.until) : tr('Permanent ban', 'Безстрокове блокування')));
         right.append(ban);
       }
-      if (p.playerId !== 1) {
+      if (p.isOwner !== true) {
         const form = el('form', 'adminModerate'),
           label = el('label', 'ui-adminPanel-select-label', tr('Reason', 'Причина')),
           reason = el('textarea', 'ui-adminPanel-select-reason-textarea');
@@ -838,7 +838,7 @@
           }
         };
       } else right.append(el('p', 'adminNotice', tr('The owner account is protected', 'Акаунт власника захищено')));
-      if (Number(p.playerId) === 1) return;
+      if (p.isOwner === true) return;
       const history = el('div', 'adminHistory');
       history.append(el('h4', 'ui-adminPanel-select-history-h4', tr('Account moderation history', 'Історія блокувань акаунта')), window.uiState('loading', tr('Loading', 'Завантаження'), '', {
         compact: true

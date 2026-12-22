@@ -309,7 +309,7 @@ window.renderNotificationsAdministration = function (pane, onUnread = () => {}) 
       const a = el('article', 'notificationFeedbackReport' + (r.read_at ? '' : ' unread'));
       const identity = el('div', 'notificationFeedbackIdentity'),
         info = el('div', 'notificationFeedbackPlayer');
-      const avatar = window.makePlayerAvatar(r.nickname, Number(r.player_id) === 1, false);
+      const avatar = window.makePlayerAvatar(r.nickname, r.isOwner === true, false);
       info.append(el('strong', 'notificationTitle', r.nickname || '—'), el('small', 'notificationDate', 'ID ' + r.player_id));
       const meta = el('div', 'notificationFeedbackMeta');
       meta.append(el('strong', 'notificationFeedbackCategory', tr(...(feedbackCategories[r.category] || feedbackCategories.other))), el('time', 'notificationDate', date(r)));
