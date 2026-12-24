@@ -226,20 +226,20 @@
     const presenceTab = btn(tr('Presence', 'Присутність'), () => view('presence')),
       presencePane = el('section', 'adminReportPane adminPresencePane');
     presencePane.hidden = true;
-    const notificationAnnouncementsTab = btn(tr('Notifications', 'Сповіщення'), () => view('notifications')),
-      notificationAnnouncementsPane = el('section', 'adminReportPane notificationAdminPane');
-    notificationAnnouncementsPane.hidden = true;
+    const feedbackTab = btn(tr('Player requests', 'Звернення гравців'), () => view('feedback')),
+      feedbackPane = el('section', 'adminReportPane feedbackAdminPane');
+    feedbackPane.hidden = true;
     const maintenanceTab = btn(window.translateUiText?.('Technical maintenance') || tr('Technical maintenance', 'Технічні роботи'), () => view('maintenance')),
       maintenancePane = el('section', 'adminReportPane adminMaintenance230');
     maintenancePane.hidden = true;
     // Іконки вкладок — декоративні; підпис залишається доступним і не дублюється.
     for (const [tab, icon] of [[playersTab, 'players'], [presenceTab, 'presence'], [reportsTab, 'reports'],
       [appealsTab, 'moderation'], [giftsTab, 'gifts'], [coinsTab, 'coins'],
-      [notificationAnnouncementsTab, 'notifications'], [maintenanceTab, 'maintenance']]) tab.dataset.icon = icon;
-    tabs.append(playersTab, presenceTab, reportsTab, appealsTab, giftsTab, coinsTab, notificationAnnouncementsTab, maintenanceTab);
+      [feedbackTab, 'feedback'], [maintenanceTab, 'maintenance']]) tab.dataset.icon = icon;
+    tabs.append(playersTab, presenceTab, reportsTab, appealsTab, giftsTab, coinsTab, feedbackTab, maintenanceTab);
     tabs.setAttribute('aria-label', tr('Administration sections', 'Розділи адміністрування'));
     head.insertBefore(tabs, logout);
-    card.append(presencePane, reportPane, blockNav, blockedPane, appealsPane, giftsPane, coinsPane, notificationAnnouncementsPane, maintenancePane);
+    card.append(presencePane, reportPane, blockNav, blockedPane, appealsPane, giftsPane, coinsPane, feedbackPane, maintenancePane);
     reportPane.hidden = true;
     playersTab.classList.add('active');
     playersTab.setAttribute('aria-current', 'page');
@@ -253,13 +253,13 @@
       maintenancePane.hidden = show !== 'maintenance';
       maintenanceTab.classList.toggle('active', show === 'maintenance');
       if (show === 'maintenance') window.loadAdminSection('maintenance', maintenancePane);
-      notificationAnnouncementsPane.hidden = show !== 'notifications';
-      notificationAnnouncementsTab.classList.toggle('active', show === 'notifications');
-      if (show === 'notifications') window.loadAdminSection('notifications', notificationAnnouncementsPane, n => {
-        notificationAnnouncementsTab.textContent = tr('Notifications', 'Сповіщення') + (n ? ' (' + n + ')' : '');
+      feedbackPane.hidden = show !== 'feedback';
+      feedbackTab.classList.toggle('active', show === 'feedback');
+      if (show === 'feedback') window.loadAdminSection('feedback', feedbackPane, n => {
+        feedbackTab.textContent = tr('Player requests', 'Звернення гравців') + (n ? ' (' + n + ')' : '');
       });
       window.closeGiftCalendar?.();
-      const sections = new Map([[false, playersTab], [true, reportsTab], ['presence', presenceTab], ['blocked', appealsTab], ['appeals', appealsTab], ['gifts', giftsTab], ['coins', coinsTab], ['notifications', notificationAnnouncementsTab], ['maintenance', maintenanceTab]]);
+      const sections = new Map([[false, playersTab], [true, reportsTab], ['presence', presenceTab], ['blocked', appealsTab], ['appeals', appealsTab], ['gifts', giftsTab], ['coins', coinsTab], ['feedback', feedbackTab], ['maintenance', maintenanceTab]]);
       const activeTab = sections.get(show) || playersTab;
       for (const button of tabs.querySelectorAll('button')) {
         if (button === activeTab) button.setAttribute('aria-current', 'page');else button.removeAttribute('aria-current');

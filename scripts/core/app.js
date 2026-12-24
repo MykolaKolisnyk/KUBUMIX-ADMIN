@@ -14,7 +14,7 @@ const service = {
     ...p
   }),
   shop: p => api('shop', p),
-  notifications: p => api('notifications', p)
+  feedback: p => api('feedback', p)
 };
 window.accountService = service;
 // Відображення станів завантаження та помилок без додаткових діалогів.
@@ -83,9 +83,9 @@ window.loadAdminSection = async (id, pane, onUnread) => {
   pane.replaceChildren(window.uiState('loading', 'Завантаження'));
   const fresh = e => authenticated() && pane.isConnected && !pane.hidden && epochs.get(pane) === e;
   try {
-    const [mod] = await Promise.all([import('../sections/' + id + '.js?v=9'), loadStyle(id)]);
+    const [mod] = await Promise.all([import('../sections/' + id + '.js?v=10'), loadStyle(id)]);
     if (!fresh(epoch)) return;
-    if (['gifts', 'coins', 'notifications'].includes(id)) {
+    if (['gifts', 'coins', 'feedback'].includes(id)) {
       pane.replaceChildren();
       await mod.render(pane, onUnread);
       return;
@@ -163,7 +163,7 @@ $('loginForm').onsubmit = async e => {
   $('loginError').textContent = '';
   try {
     await login($('key').value.trim());
-    await import('./panel.js?v=9');
+    await import('./panel.js?v=10');
     $('key').value = '';
     $('login').hidden = true;
     window.openAdminPanel();

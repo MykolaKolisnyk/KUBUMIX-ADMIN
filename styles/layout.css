@@ -915,7 +915,7 @@
 .adminTabs > button[data-icon="moderation"] { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%208%203v6c0%205-8%209-8%209s-8-4-8-9V6zM9%2012l2%202%204-5%22%2F%3E%3C%2Fsvg%3E"); }
 .adminTabs > button[data-icon="gifts"] { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%208h18v5H3zM5%2013v8h14v-8M12%208v13m0-13H8a3%203%200%201%201%203-3l1%203zm0%200h4a3%203%200%201%200-3-3z%22%2F%3E%3C%2Fsvg%3E"); }
 .adminTabs > button[data-icon="coins"] { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M9%207v10m6-10-6%205%206%205%22%2F%3E%3C%2Fsvg%3E"); }
-.adminTabs > button[data-icon="notifications"] { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2017h14l-2-3V9a5%205%200%200%200-10%200v5zM10%2020h4%22%2F%3E%3C%2Fsvg%3E"); }
+.adminTabs > button[data-icon="feedback"] { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204h16v12H9l-5%204V4zM8%208h8M8%2012h5%22%2F%3E%3C%2Fsvg%3E"); }
 .adminTabs > button[data-icon="maintenance"] { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%205a5%205%200%200%200-6-2l3%203-3%203-3-3a5%205%200%200%200%206%206l7%207a2%202%200%200%200%203-3l-7-7z%22%2F%3E%3C%2Fsvg%3E"); }
 
 #admin146 button:focus {
@@ -980,309 +980,73 @@
   .adminBrand img { height: 36px; }
   .adminHead > .adminTabs > button { min-height: 32px; }
 }
-.notificationAdminPane {
+/* Візуальне оформлення звернень гравців. */
+.feedbackAdminPane {
   display: grid;
   align-content: start;
   gap: var(--ui-space-14);
   overflow: auto;
 }
-
-.notificationAdminForm, .notificationAdminHistory {
+.feedbackAdminSection {
   display: grid;
-  box-sizing: border-box;
-  gap: var(--ui-space-md);
-  min-width: 0;
-  width: 100%;
-  margin: 0;
-  padding: var(--ui-space-lg);
-  background: var(--ui-surface-panel);
-  border: 1px solid var(--ui-line-subtle);
-  border-radius: var(--card-radius);
-}
-
-.notificationAdminField {
-  display: grid;
-  gap: var(--ui-space-6);
-  min-width: 0;
-  text-align: left;
-  font-size: var(--type-body);
-  font-weight: var(--weight-semibold);
-  line-height: 1.35;
-  font-style: normal;
-  color: var(--ui-text);
-}
-
-.notificationAdminLocaleFields {
-  display: grid;
-  gap: var(--ui-space-md);
+  gap: 12px;
   min-width: 0;
 }
-
-.notificationAdminLocaleFields[hidden] {
-  display: none;
-}
-
-.notificationAdminInput, .adminBackdrop .notificationAdminInput {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  min-height: 36px;
-  background: var(--ui-surface-input);
-  border: 1px solid var(--ui-line-strong);
-  color: var(--ui-text);
-  font-size: var(--type-label);
-  font-weight: var(--weight-regular);
-  line-height: 1.4;
-  font-style: normal;
-  padding: var(--ui-space-sm) var(--ui-space-10);
-  text-align: left;
-}
-
-.notificationAdminHeading {
-  font-size: var(--type-section);
-  font-weight: var(--weight-bold);
-  line-height: 1.3;
-  font-style: normal;
-  margin: 0;
-}
-
-.notificationAdminItem {
-  display: grid;
-  gap: var(--ui-space-xs);
-  padding: var(--ui-space-10);
-  background: var(--ui-surface-panel);
-  border: 1px solid var(--ui-line-subtle);
-}
-
-.notificationAdminForm .notificationAdminHeading, .notificationAdminHistory .notificationAdminHeading {
-  padding-bottom: var(--ui-space-2);
-  margin: 0;
-}
-
-textarea.notificationAdminInput, .adminBackdrop textarea.notificationAdminInput {
-  min-height: 88px;
-  resize: none;
-}
-
-.notificationAdminForm .adminPrimary {
-  width: auto;
-  justify-self: end;
-  min-width: 190px;
-  margin: 0;
-}
-
-.notificationAdminForm .notificationStatus:empty {
-  display: none;
-}
-
-.notificationAdminForm .notificationStatus:not(:empty) {
+.feedbackToolbar, .feedbackIdentity {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: var(--ui-space-sm);
-  padding: var(--ui-space-10) 0;
-  text-align: left;
-}
-
-.notificationAdminForm .notificationStatus > svg {
-  display: block;
-  flex: 0 0 16px;
-  width: 16px;
-  height: 16px;
-  margin: 0;
-}
-
-.notificationAdminHistory .notificationStatus {
-  padding: 0;
-}
-
-@media (max-width: 600px) {
-  .notificationAdminForm, .notificationAdminHistory {
-    padding: var(--ui-space-md);
-    gap: var(--ui-space-10);
-  }
-
-  .notificationAdminForm .adminPrimary {
-    width: 100%;
-    min-width: 0;
-  }
-
-}
-
-.notificationMessageHead, .notificationAdminItemHead {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
-
-.notificationMessageHead .notificationDate {
-  margin-left: auto;
+.feedbackToolbar { justify-content: flex-end; }
+.feedbackReport {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface-panel);
+  margin-bottom: 8px;
 }
-
-.notificationDate {
-  font-size: var(--type-caption);
-  color: var(--ui-text-muted, #a0b4c3);
+.feedbackReport.unread { border-left: 3px solid #ffa31e; }
+.feedbackIdentity .playerAvatar {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  flex: none;
 }
-
-.notificationTitle {
+.feedbackPlayer, .feedbackMeta { display: grid; gap: 3px; min-width: 0; }
+.feedbackMeta { margin-left: auto; text-align: right; }
+.feedbackCategory { color: #ffbc62; font-size: var(--type-caption); }
+.feedbackSubject {
+  font-size: var(--type-subheading);
+  color: var(--ui-text);
+  overflow-wrap: anywhere;
+}
+.feedbackDate { font-size: var(--type-caption); color: var(--ui-text-muted, #a0b4c3); }
+.feedbackTitle {
   margin: 0;
   font-size: var(--type-section);
   color: var(--ui-text);
   overflow-wrap: anywhere;
   text-align: left;
 }
-
-.notificationBody, .notificationReaderBody {
+.feedbackBody {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   margin: 0;
   line-height: 1.5;
   text-align: left;
 }
-
-.notificationItemTools, .notificationAdminItemTools {
+.feedbackTools {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
   flex-wrap: wrap;
 }
-
-.notificationClearConfirm {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-  padding: 10px;
-  border: 1px solid var(--ui-line);
-  background: var(--ui-surface-card);
-}
-
-.notificationClearConfirm > p {
-  flex: 1 1 100%;
-  margin: 0;
-}
-
-.notificationStatus {
+.feedbackStatus {
   color: var(--ui-text-muted, #a0b4c3);
   font-size: var(--type-label);
   margin: 0;
-}
-
-.notificationDelete {
-  color: #ff9990 !important;
-}
-
-.notificationDetailHead .notificationDate {
-  font-size:var(--type-caption);
-  color:#a9bfd1;
-}
-
-.notificationArticle .notificationDate {
-  font-size: var(--type-caption);
-  color: var(--ui-text-secondary);
-}
-
-.notificationFeedbackButton {
-  margin:8px!important;
-}
-
-#modal .dialog .notificationInbox .notificationFeedbackButton {
-  width:fit-content;
-  max-width:calc(100% - 16px);
-  align-self:flex-start;
-  min-height:32px!important;
-  padding:6px 12px!important;
-  background:#2b4458;
-  border-color:#52718b;
-  border-radius:6px;
-  font-size:var(--type-body);
-  font-weight:650;
-  white-space:normal;
-  flex-shrink:0;
-}
-
-#modal .dialog .notificationInbox .notificationFeedbackButton:hover:not(:disabled) {
-  background:#34546e;
-}
-
-.notificationFeedbackForm {
-  display:grid;
-  gap:8px;
-  min-width:0;
-  text-align:left;
-}
-
-.notificationFeedbackForm .notificationStatus:empty {
-  display:none;
-}
-
-#modal .dialog:has(.notificationFeedbackForm) {
-  gap:8px;
-}
-
-#modal .dialog .notificationFeedbackForm button.primary,#modal .dialog:has(.notificationFeedbackForm) #modalButtons button {
-  min-height:38px!important;
-  padding:8px 12px!important;
-  margin:0!important;
-}
-
-.notificationFeedbackForm textarea {
-  resize:none;
-  min-height:130px;
-}
-
-.notificationFeedbackForm input,.notificationFeedbackForm select,.notificationFeedbackForm textarea {
-  width:100%;
-  box-sizing:border-box;
-}
-
-.notificationAdminTabs {
-  display:flex;
-  gap:8px;
-  margin-bottom:14px;
-  flex-wrap:wrap;
-}
-
-.notificationAdminTabs button.active {
-  background:#205c97;
-  border-color:#5097d7;
-  color:#fff;
-}
-
-.notificationFeedbackReport {
-  display:grid;
-  gap:8px;
-  padding:12px;
-  border:1px solid var(--ui-line);
-  background:var(--ui-surface-panel);
-  margin-bottom:8px;
-}
-
-.notificationFeedbackReport.unread {
-  border-left:3px solid #ffa31e;
-}
-
-.notificationFeedbackReport .notificationReaderBody {
-  overflow-wrap:anywhere;
-  white-space:pre-wrap;
-}
-
-.notificationAdminField[hidden] {
-  display:none!important;
-}
-
-@media(max-width:700px) {
-  .notificationDetailHead .notificationDate {
-    font-size:var(--type-micro);
-  }
-
-  #modal .dialog .notificationInbox .notificationFeedbackButton {
-    font-size:var(--type-compact);
-  }
-
 }
 
 .adminGiftQuantityGroup {
@@ -1301,70 +1065,7 @@ textarea.notificationAdminInput, .adminBackdrop textarea.notificationAdminInput 
   margin-top:8px;
 }
 
-.notificationAdminSection {
-  display:grid;
-  gap:12px;
-  min-width:0;
-}
-
-.notificationAdminSection[hidden] {
-  display:none!important;
-}
-
-.notificationFeedbackToolbar,.notificationFeedbackIdentity {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-.notificationFeedbackToolbar {
-  justify-content:space-between;
-}
-
-.notificationFeedbackIdentity .playerAvatar {
-  width:44px;
-  height:44px;
-  min-width:44px;
-  flex:none;
-}
-
-.notificationFeedbackPlayer,.notificationFeedbackMeta {
-  display:grid;
-  gap:3px;
-  min-width:0;
-}
-
-.notificationFeedbackMeta {
-  margin-left:auto;
-  text-align:right;
-}
-
-.notificationFeedbackCategory {
-  color:#ffbc62;
-  font-size:var(--type-caption);
-}
-
-.notificationFeedbackSubject {
-  font-size:var(--type-subheading);
-  color:var(--ui-text);
-  overflow-wrap:anywhere;
-}
-
-#modal .notificationFeedbackForm button.primary {
-  min-height:36px;
-}
-
-/* Компонування редактора оголошень та списків модерації. */
-.notificationAdminEditorLayout {
-  grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
-  align-items: start;
-  gap: 14px;
-}
-.notificationAdminEditorLayout .notificationAdminForm,
-.notificationAdminEditorLayout .notificationAdminHistory { min-width: 0; }
-.notificationAdminTabs { margin-bottom: 0; }
-.notificationFeedbackToolbar { justify-content: flex-end; }
+/* Компонування списків модерації. */
 .adminReportItem, .adminAppealItem, .adminBlockedRow { border: 1px solid var(--ui-line-subtle); border-radius: var(--card-radius); background: var(--ui-surface-panel); }
 .adminReportPane > .adminUiState { min-height: 180px; align-content: center; }
 .adminDetail .adminModerate { padding: 14px; border: 1px solid var(--ui-line-subtle); border-radius: var(--card-radius); background: var(--ui-surface-input); }
@@ -1373,9 +1074,6 @@ textarea.notificationAdminInput, .adminBackdrop textarea.notificationAdminInput 
 .adminBackdrop :is(input, textarea, select, button) { font-family: var(--game-font); letter-spacing: 0; }
 .adminBackdrop textarea { resize: vertical; }
 .adminBackdrop .adminPrimary { color: #14212d; }
-@media(max-width: 900px) {
-  .notificationAdminEditorLayout { grid-template-columns: 1fr; }
-}
 @media(max-width: 620px) {
   .adminPresenceRow { grid-template-columns: 36px minmax(0, 1fr) auto; }
   .adminPresenceRow button { grid-column: 2 / -1; width: auto; justify-self: end; }
