@@ -18,9 +18,34 @@ const service = {
 };
 window.accountService = service;
 // Відображення станів завантаження та помилок без додаткових діалогів.
+// Один фірмовий індикатор для завантаження розділів і коротких операцій.
+function loadingIcon(compact = false) {
+  const icon = document.createElement('span');
+  icon.className = 'adminLoadingIcon' + (compact ? ' adminLoadingInlineIcon' : '');
+  icon.setAttribute('aria-hidden', 'true');
+  const mark = document.createElement('img');
+  mark.className = 'adminLoadingMark';
+  mark.src = 'assets/brand/mark.webp?v=20261227-817-brand';
+  mark.alt = '';
+  mark.draggable = false;
+  const rail = document.createElement('span');
+  rail.className = 'adminLoadingRail';
+  for (let i = 0; i < 5; i++) {
+    const segment = document.createElement('i');
+    segment.style.setProperty('--loading-segment', String(i));
+    rail.append(segment);
+  }
+  icon.append(mark, rail);
+  return icon;
+}
 window.uiState = (kind, text, description = '', options = {}) => {
   const div = document.createElement('div');
   div.className = 'adminUiState ' + kind;
+  if (kind === 'loading') {
+    div.setAttribute('role', 'status');
+    div.setAttribute('aria-busy', 'true');
+    div.append(loadingIcon());
+  }
   const label = document.createElement('span');
   label.textContent = text;
   div.append(label);
@@ -39,8 +64,12 @@ window.uiState = (kind, text, description = '', options = {}) => {
   return div;
 };
 window.inlineState = (node, kind, text) => {
-  node.textContent = text;
   node.dataset.kind = kind;
+  if (kind === 'loading') {
+    const label = document.createElement('span');
+    label.textContent = text;
+    node.replaceChildren(loadingIcon(true), label);
+  } else node.textContent = text;
 };
 window.gameLoading = {
   inline: (node, text) => window.inlineState(node, 'loading', text)
