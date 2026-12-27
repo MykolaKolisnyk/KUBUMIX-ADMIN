@@ -138,7 +138,7 @@
     heading.append(title);
     const brand = el('div', 'adminBrand');
     const logo = el('img');
-    logo.src = 'assets/brand/logo.webp';
+    logo.src = 'assets/brand/logo.webp?v=20261227-817-brand';
     logo.alt = 'KUBUMIX';
     brand.append(logo, heading);
     brand.setAttribute('aria-label', 'KUBUMIX ADMIN');
