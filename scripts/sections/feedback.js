@@ -120,11 +120,4 @@ export function render(pane, onUnread = () => {}) {
   }
   pane.replaceChildren(feedback);
   feedbackLoad();
-  const poll = setInterval(() => {
-    if (!feedback.isConnected || !window.accountService?.canAdmin) {
-      clearInterval(poll);
-      return;
-    }
-    if (!pane.hidden && !document.hidden) feedbackLoad();
-  }, 30000);
 }

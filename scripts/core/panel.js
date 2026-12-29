@@ -78,8 +78,7 @@
       timeStyle: 'short'
     }) : '—';
   };
-  let presenceTimer = 0,
-    panel = null,
+  let panel = null,
     version = 0,
     detailVersion = 0,
     rows = [],
@@ -91,8 +90,6 @@
   // Закриває інтерфейс і прибирає активні обробники, таймери та тимчасові елементи.
   function close() {
     if (mutating) return;
-    clearInterval(presenceTimer);
-    presenceTimer = 0;
     pendingConfirm?.(false);
     window.closeGiftCalendar?.();
     version++;
@@ -669,13 +666,15 @@
         if (!Array.isArray(r.players) || !r.statuses || !Number.isFinite(r.total)) throw Error('invalid_response');
         presenceKnown = true;
         presenceStatuses = r.statuses;
-        presenceSummary.replaceChildren(el('strong', '', tr('In game now: ', 'Зараз у грі: ') + r.total));
+        presenceSummary.replaceChildren(el('strong', '', tr('In game: ', 'У грі: ') + r.total));
+        presenceSummary.title = tr('Updated: ', 'Оновлено: ') + new Date().toLocaleTimeString(document.documentElement.lang === 'uk' ? 'uk-UA' : 'en-GB');
         paintPresenceStatuses();
         if (currentLive()) renderLive(r);
       } catch (e) {
         if (!panel || !card.isConnected || seq !== presenceSeq) return;
         presenceKnown = false;
         presenceSummary.textContent = tr('Presence unavailable', 'Присутність недоступна');
+        presenceSummary.removeAttribute('title');
         paintPresenceStatuses();
         if (currentLive()) liveResults.replaceChildren(window.uiState('error', error(e), '', {
           action: () => refreshPresence(true),
@@ -895,6 +894,5 @@
       preventScroll: true
     });
     load();
-    presenceTimer = setInterval(() => refreshPresence(), 15000);
   };
 })();
