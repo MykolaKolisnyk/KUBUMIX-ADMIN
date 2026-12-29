@@ -103,7 +103,7 @@ const loadStyle = id => {
   const p = new Promise((resolve, reject) => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = 'styles/sections/' + id + '.css?v=13';
+    link.href = 'styles/sections/' + id + '.css?v=14';
     link.onload = resolve;
     link.onerror = () => {
       styles.delete(id);
@@ -125,7 +125,7 @@ window.loadAdminSection = async (id, pane, onUnread) => {
   pane.replaceChildren(window.uiState('loading', 'Завантаження'));
   const fresh = e => authenticated() && pane.isConnected && !pane.hidden && epochs.get(pane) === e;
   try {
-    const [mod] = await Promise.all([import('../sections/' + id + '.js?v=13'), loadStyle(id)]);
+    const [mod] = await Promise.all([import('../sections/' + id + '.js?v=14'), loadStyle(id)]);
     if (!fresh(epoch)) return;
     if (['gifts', 'coins', 'feedback'].includes(id)) {
       pane.replaceChildren();

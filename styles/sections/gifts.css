@@ -869,3 +869,6 @@
 }
 
 .adminGiftRegistrationNote { color:var(--ui-blue-text); font-size:var(--type-caption); line-height:1.5; overflow-wrap:anywhere; }
+.adminGiftProductSearch { width:100%; margin:8px 0 0; min-height:42px; }
+.adminGiftEquipment > .giftState { grid-column:1/-1; justify-content:center; }
+.adminGiftProductName120 { overflow-wrap:anywhere; line-height:1.35; }

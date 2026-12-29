@@ -1,5 +1,5 @@
 // Оригінальний редактор подарунків V230: оформлення, 12 мов, нагороди, період, одержувачі та кампанії.
-import { GIFT_CATALOG } from "../data/gift-catalog.js?v=9";
+import { GIFT_CATALOG, GIFT_NAMES, FINISH_NAMES, OPTIC_NAMES, UPGRADE_NAMES } from "../data/gift-catalog.js?v=14";
 import { THEME_TRANSLATIONS } from "../data/gift-translations.js?v=9";
 const gameLanguage = 'uk',
   localizedGameText = (en, uk) => uk;
@@ -19,8 +19,9 @@ const catalogMap = new Map(GIFT_CATALOG.map(id => [id, {
   en: id
 }]));
 const groups = {
-  weapons: ['primary', 'secondary', 'melee', 'finish', 'optic', 'upgrade'],
-  equipment: ['grenade', 'special'],
+  weapons: ['primary', 'side', 'knife'],
+  equipment: ['grenade', 'special', 'helmet', 'vest'],
+  modifications: ['finish', 'optic', 'upgrade'],
   blocks: ['block'],
   skins: ['skin'],
   battlecards: ['battlecard'],
@@ -30,13 +31,23 @@ const groups = {
 const labels = {
   weapons: 'Зброя',
   equipment: 'Спорядження',
+  modifications: 'Модифікації',
   blocks: 'Блоки',
   skins: 'Скіни',
   battlecards: 'Бойові картки',
   sprays: 'Спреї',
   premium: 'Преміум',
 };
-const rewardName = id => id.startsWith('premium:') ? 'Преміум — ' + id.split(':')[1] + ' дн.' : id.split(':').slice(1).join(' / ').toUpperCase();
+const rewardName = id => {
+  if (GIFT_NAMES[id]) return GIFT_NAMES[id];
+  const [kind, a, b, c, d] = id.split(':');
+  if (kind === 'premium') return 'Преміум — ' + a + ' дн.';
+  const parent = GIFT_NAMES[a + ':' + b];
+  if (kind === 'finish') return parent ? parent + ' — ' + (FINISH_NAMES[Number(c)] || 'Камуфляж ' + c) : (FINISH_NAMES[Number(a)] || 'Камуфляж ' + a);
+  if (kind === 'optic' && parent) return parent + ' — ' + (OPTIC_NAMES[c] || c);
+  if (kind === 'upgrade' && parent) return parent + ' — ' + (UPGRADE_NAMES[c] || c) + ', ' + d + '/5';
+  return id;
+};
 const shopView187 = {
   rewardGroups120: c => Object.entries(groups).map(([k, v]) => [k, labels[k], c.filter(i => v.includes(i.kind))]).filter(x => x[2].length)
 };
@@ -157,7 +168,7 @@ const err = e => ({
   unauthorized: tr('Sign in again', 'Увійдіть в акаунт повторно'),
   unavailable: tr('Gift server is unavailable', 'Сервер подарунків недоступний'),
   invalid_request: tr('Gift server is outdated or request is invalid', 'Сервер подарунків застарів або запит некоректний')
-})[e?.message] || tr('Request failed. Please try again', 'Не вдалося виконати запит. Спробуйте ще раз');
+})[e?.message] || window.adminErrorText?.(e) || tr('Request failed', 'Не вдалося виконати запит');
 // Перетворює часову позначку на локальний формат поля дати.
 const localInput = ms => {
   const d = new Date(ms),
@@ -482,16 +493,22 @@ window.renderAdminGifts = async (pane, offset = 0) => {
       const catalog = catalogReady ? rewardCatalog() : gearIds.map(id => catalogMap.get(id)).filter(Boolean);
       const groups = shopView187.rewardGroups120(catalog);
       const tabs = el('div', 'giftRecipientTabs adminGiftProductTabs120'),
+        search = el('input', 'adminGiftProductSearch'),
         grid = el('div', 'adminGiftEquipment'),
         pager = el('div', 'adminPages'),
         chosen = new Map();
+      search.type = 'search';
+      search.placeholder = 'Пошук у категорії';
+      search.setAttribute('aria-label', 'Пошук предметів у категорії');
       let selectedGroup = groups[0]?.[0],
         page = 0;
       const pageSize = 36;
       const update = () => {
         grid.replaceChildren();
         pager.replaceChildren();
-        const rows = groups.find(g => g[0] === selectedGroup)?.[2] || [];
+        const query = search.value.trim().toLocaleLowerCase('uk-UA');
+        const rows = (groups.find(g => g[0] === selectedGroup)?.[2] || []).filter(i => !query || (gearName(i.id) + ' ' + i.id).toLocaleLowerCase('uk-UA').includes(query));
+        if (!rows.length) grid.append(el('p', 'giftState', 'Предметів не знайдено'));
         for (const i of rows.slice(page * pageSize, (page + 1) * pageSize)) {
           const qty = el('input', 'adminGiftEquipmentInput');
           qty.type = 'number';
@@ -530,6 +547,7 @@ window.renderAdminGifts = async (pane, offset = 0) => {
           pager.append(prev, el('span', '', String(page + 1) + ' / ' + Math.ceil(rows.length / pageSize)), next);
         }
       };
+      search.addEventListener('input', () => { page = 0; update(); });
       for (const [key, label] of groups) {
         const tab = button(label, () => {
           selectedGroup = key;
@@ -549,7 +567,7 @@ window.renderAdminGifts = async (pane, offset = 0) => {
       // Необов’язковий каталог розгортається лише коли потрібно додати предмети.
       const equipment = el('details', 'adminGiftEquipmentFold'),
         summary = el('summary', '', tr('Equipment', 'Спорядження'));
-      equipment.append(summary, tabs, grid, pager);
+      equipment.append(summary, tabs, search, grid, pager);
       form.append(equipment);
       update();
     }
