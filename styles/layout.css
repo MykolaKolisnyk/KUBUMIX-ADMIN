@@ -20,26 +20,33 @@
   border-inline: 0;
   overflow: hidden;
 }
+/* Повноекранна робоча область: шапка, бічна навігація, один активний розділ. */
 .adminHead {
-  display: grid;
-  grid-template-columns: 126px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
-  padding: 0 20px;
-  min-height: 64px;
-  border-bottom: 1px solid var(--ui-line-subtle);
-  background: var(--ui-surface-panel);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:10px 24px;
+  min-height:64px;
+  background:#15212c;
+  border-bottom:1px solid var(--ui-line-subtle);
+  flex:none;
 }
-.adminHead .adminBrand { display: flex; align-items: center; gap: 12px; }
-.adminBrand img { width: 112px; height: 46px; object-fit: contain; }
-.adminHead h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.adminHead .adminBrand { display:flex; align-items:center; gap:16px; min-width:0; }
+.adminBrand img { width:136px; height:38px; object-fit:contain; flex:none; }
+.adminHead h2 { margin:0; font-weight:600; font-size:16px; color:var(--ui-text-secondary); }
+.adminWorkspace { display:grid; grid-template-columns:220px minmax(0,1fr); flex:1; min-height:0; overflow:hidden; }
+.adminSidebar { background:#15212c; border-right:1px solid var(--ui-line-subtle); min-width:0; overflow:auto; padding:16px 12px; }
+.adminMain { display:flex; flex-direction:column; min-height:0; min-width:0; background:#101a24; overflow:hidden; }
+.adminSectionHead { padding:18px 24px 12px; flex:none; min-width:0; }
+.adminCurrentSection { font-size:24px; font-weight:700; line-height:1.22; overflow-wrap:anywhere; }
 .adminBody {
   display: grid;
-  grid-template-columns: clamp(330px, 37%, 610px) minmax(0, 1fr);
+  grid-template-columns:minmax(260px,34%) minmax(0,1fr);
   flex: 1;
   min-height: 0;
-  padding: 20px;
-  gap: 18px;
+  padding: 8px 24px 24px;
+  gap: 16px;
 }
 .adminList, .adminDetail {
   padding: 0;
@@ -274,37 +281,8 @@
   display: none !important;
 }
 
-@media (max-width: 700px) {
-  .adminBackdrop {
-    padding: var(--ui-space-6);
-  }
-
-  .adminBody {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(165px, 40%) minmax(0, 1fr);
-  }
-
-  .adminList {
-    border-right: 0;
-    border-bottom: 1px solid var(--ui-line);
-  }
-
-  .adminHead {
-    padding: var(--ui-space-10);
-  }
-
-  .adminHead h2 {
-    font-size: var(--type-section);
-  }
-
-  .adminDetail, .adminList {
-    padding: var(--ui-space-10);
-  }
-
-}
-
 .adminReportPane {
-  padding: 20px;
+  padding: 8px 24px 24px;
   overflow-y: auto;
   overflow-x: hidden;
   flex: 1;
@@ -471,7 +449,7 @@
   display: flex;
   gap: var(--ui-space-sm);
   padding: var(--ui-space-10) var(--ui-space-lg);
-  border-bottom: 1px solid var(--ui-line);
+  border-bottom: 0;
 }
 
 .adminBlockedTabs[hidden], .adminBlockedPane[hidden] {
@@ -828,53 +806,48 @@
   flex: none;
 }
 
-/* Єдиний верхній ряд: навігація, логотип і вихід. */
-.adminHead > .adminTabs {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 2px;
-  align-self: stretch;
-  align-items: stretch;
-  min-width: 0;
+/* Єдина навігація: активний розділ має помаранчевий акцент, без зсувів плиток. */
+.adminSidebar .adminTabs { display:grid; gap:5px; min-width:0; }
+.adminSidebar .adminTabs > button {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:11px;
+  min-width:0;
+  min-height:46px;
+  padding:10px 12px;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  font-size:14px;
+  line-height:1.25;
+  font-stretch:100%;
+  text-align:left;
+  border:1px solid transparent;
+  border-radius:7px;
+  background:transparent;
+  color:var(--ui-text-secondary);
 }
-.adminHead > .adminTabs > button {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  min-height: 58px;
-  padding: 6px 3px;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  font-size: 13px;
-  line-height: 1.2;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  border-radius: 0;
-  background: transparent;
-  color: var(--ui-text-muted);
+.adminSidebar .adminTabs > button::before {
+  content:'';
+  flex:0 0 20px;
+  height:20px;
+  width:20px;
+  background:currentColor;
+  mask:var(--nav-icon) center/contain no-repeat;
 }
-.adminHead > .adminTabs > button::before {
-  content: '';
-  flex: 0 0 19px;
-  height: 19px;
-  width: 19px;
-  background: currentColor;
-  mask: var(--nav-icon) center/contain no-repeat;
+.adminSidebar .adminTabs > button:hover:not(:disabled) {
+  filter:none;
+  background:#243443;
+  color:var(--ui-text);
 }
-.adminHead > .adminTabs > button:hover:not(:disabled) {
-  background: var(--ui-surface-card);
-  color: var(--ui-text);
+.adminSidebar .adminTabs > button[aria-current='page'] {
+  color:#ffb951;
+  background:#332b20;
+  border-color:#785524;
+  box-shadow:inset 3px 0 0 var(--ui-orange);
 }
-.adminHead > .adminTabs > button[aria-current='page'] {
-  background: rgba(var(--ui-orange-rgb), .08);
-  border-bottom-color: var(--ui-orange);
-  color: var(--ui-orange);
-}
-.adminHead .adminLogout { min-width: 76px; }
+.adminHead .adminLogout { min-width:90px; min-height:40px; border-color:var(--ui-line); }
 /* Список без вкладених карток: рядки, один роздільник і виділення вибору. */
 .adminList .adminRows > .adminRow {
   border: 0;
@@ -940,13 +913,13 @@
   filter: none;
 }
 
-.adminCard > .adminBody, .adminCard > .adminReportPane {
+.adminMain > .adminBody, .adminMain > .adminReportPane {
   flex: 1;
   min-width: 0;
   min-height: 0;
 }
 
-.adminCard > .adminBlockedTabs:not([hidden]) {
+.adminMain > .adminBlockedTabs:not([hidden]) {
   flex: none;
 }
 
@@ -960,25 +933,44 @@
   border-color: var(--ui-line-strong);
 }
 
-@media (max-width: 1120px) {
-  .adminHead { grid-template-columns: 1fr auto; gap: 0 12px; padding: 6px 12px 0; }
-  .adminHead > .adminTabs { grid-row: 2; grid-column: 1 / -1; }
-  .adminHead .adminLogout { grid-column: 2; grid-row: 1; }
-  .adminHead > .adminTabs > button { min-height: 48px; font-size: 12px; }
+@media (max-width: 1050px) {
+  .adminWorkspace { grid-template-columns:184px minmax(0,1fr); }
+  .adminSidebar { padding:12px 8px; }
+  .adminSidebar .adminTabs > button { font-size:13px; padding:10px 9px; gap:8px; }
+  .adminBody { padding:12px; gap:12px; grid-template-columns:minmax(240px,37%) minmax(0,1fr); }
+  .adminSectionHead { padding:16px 16px 8px; }
+  .adminReportPane { padding:16px; }
 }
 @media (max-width: 760px) {
-  .adminHead > .adminTabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
-  .adminHead > .adminTabs > button { flex-direction: row; min-height: 34px; font-size: 12px; }
-  .adminBody { padding: 8px; gap: 8px; grid-template-columns: 1fr; grid-template-rows: minmax(155px, 42%) minmax(0, 1fr); }
-  .adminDetail { padding: 12px; }
-  .adminDetail .adminMeta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .adminReportPane { padding: 12px; }
-  .adminPresenceTotals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .adminHead { min-height:56px; padding:8px 12px; gap:8px; }
+  .adminBrand img { width:112px; height:34px; }
+  .adminHead .adminBrand { gap:10px; }
+  .adminHead h2 { font-size:13px; }
+  .adminHead .adminLogout { min-width:70px; min-height:36px; }
+  .adminWorkspace { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+  .adminSidebar { border-right:0; border-bottom:1px solid var(--ui-line-subtle); padding:6px 8px; overflow:auto; }
+  .adminSidebar .adminTabs { display:flex; gap:5px; width:max-content; min-width:100%; }
+  .adminSidebar .adminTabs > button { flex:0 0 auto; min-height:44px; padding:8px 10px; gap:6px; font-size:13px; white-space:nowrap; }
+  .adminSidebar .adminTabs > button::before { width:17px; height:17px; flex-basis:17px; }
+  .adminSidebar .adminTabs > button[aria-current='page'] { box-shadow:inset 0 -2px 0 var(--ui-orange); }
+  .adminSectionHead { padding:12px 14px 8px; }
+  .adminCurrentSection { font-size:20px; }
+  .adminBody { padding:8px 12px 12px; gap:8px; grid-template-columns:1fr; grid-template-rows:minmax(135px,42%) minmax(0,1fr); }
+  .adminDetail { padding:14px; }
+  .adminDetail .adminMeta { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .adminReportPane { padding:8px 12px 12px; }
+  .adminPresenceTotals { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .adminBlockedTabs { padding:6px 12px; gap:6px; }
+  .adminBlockedTabs button { white-space:normal; overflow-wrap:anywhere; font-size:12px; }
 }
-@media (max-height: 560px) {
-  .adminHead { min-height: 44px; }
-  .adminBrand img { height: 36px; }
-  .adminHead > .adminTabs > button { min-height: 32px; }
+@media(max-width:400px) {
+  .adminHead h2 { font-size:12px; }
+  .adminHead .adminBrand { gap:6px; }
+  .adminBrand img { width:96px; }
+}
+@media(max-height:520px) {
+  .adminHead { min-height:48px; padding-block:5px; }
+  .adminSectionHead { padding-block:8px; }
 }
 /* Візуальне оформлення звернень гравців. */
 .feedbackAdminPane {
@@ -1079,14 +1071,23 @@
   .adminPresenceRow button { grid-column: 2 / -1; width: auto; justify-self: end; }
 }
 
-/* Рівномірні 8 вкладок; на дуже вузькому екрані 2 колонки, без порожніх слотів. */
-@media (max-width: 440px) {
-  .adminHead > .adminTabs { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .adminHead > .adminTabs > button { font-size: 11px; }
-}
-.adminHead > .adminTabs > button { font-stretch: 80%; }
 .adminDetail .adminMeta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .adminDetail .adminMeta > div strong { overflow-wrap: anywhere; }
 .adminBackdrop .adminNotice[data-kind="error"] { color: var(--red); }
 .adminBackdrop .adminNotice[data-kind="success"] { color: var(--green); }
 @media (max-width:760px) { .adminDetail .adminMeta { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+.adminMain .adminList,.adminMain .adminDetail { background:#172531; border-color:#334656; }
+.adminMain .adminList { grid-template-rows:auto auto minmax(0,1fr) auto; }
+.adminMain .adminDetail { scrollbar-width:auto; }
+.adminMain .adminList .adminRows { scrollbar-width:auto; }
+.adminMain .adminMeta > div { background:#1d2d3b; border-radius:6px; }
+.adminMain .adminReportItem,.adminMain .adminAppealItem,.adminMain .adminBlockedRow,.adminMain .feedbackReport,.adminMain .adminGiftForm,.adminMain .adminCoinBalance255,.adminMain .card { border-radius:var(--card-radius); }
+.adminMain .adminGiftForm { background:#172531; }
+.adminMain .adminReportToolbar { margin-bottom:12px; }
+.adminMain .adminReportToolbar:has(> :only-child) { justify-content:flex-end; }
+.adminMain .adminNotice:empty { display:none; }
+.adminBackdrop button { transition:background-color .15s,border-color .15s,color .15s; }
+.adminMain .adminPrimary { background:var(--ui-orange); color:#14212d; }
+.adminMain .adminRows > .adminRow:focus-visible { outline:2px solid var(--ui-orange); outline-offset:-2px; }
+@media(prefers-reduced-motion:reduce) {.adminBackdrop button { transition:none; }}

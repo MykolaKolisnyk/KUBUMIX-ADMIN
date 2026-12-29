@@ -73,8 +73,8 @@
   --match-table-caption: clamp(10px, calc(9px + .19vw), 13px);
   --type-micro: 10px;
   --type-compact: 11px;
-  --type-caption: 12px;
-  --type-label: 13px;
+  --type-caption: 13px;
+  --type-label: 14px;
   --type-body: 14px;
   --type-card: 15px;
   --type-subheading: 16px;
@@ -94,9 +94,9 @@
   /* Shape tokens: attached cells stay square; standalone controls and surfaces have distinct radii. */
   --ui-radius: 4px;
   --button-radius: 4px;
-  --input-radius: 5px;
-  --card-radius: 6px;
-  --panel-radius: 8px;
+  --input-radius: 6px;
+  --card-radius: 9px;
+  --panel-radius: 12px;
   --list-row-radius: 0px;
   --ui-space-xs: 4px;
   --ui-space-sm: 8px;
@@ -154,7 +154,7 @@ html,body {
   background:var(--ui-surface-deep);
   color:var(--ui-text);
   font:var(--type-body)/1.4 var(--game-font);
-  font-stretch:80%
+  font-stretch:100%
 }
 
 [hidden] {
@@ -192,19 +192,4 @@ input[type=checkbox] {
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
   outline:1px solid var(--ui-orange);
   outline-offset:1px
-}
-
-::-webkit-scrollbar {
-  width:8px;
-  height:8px
-}
-
-::-webkit-scrollbar-track {
-  background:var(--ui-surface-deep)
-}
-
-::-webkit-scrollbar-thumb {
-  background:var(--ui-line-strong);
-  border:2px solid var(--ui-surface-deep);
-  border-radius:6px
 }

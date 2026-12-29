@@ -387,54 +387,34 @@ details[open] summary {
 #login {
   display:grid;
   place-items:center;
-  height:100%;
-  padding:20px
-}
-
-.login-card {
-  width:min(420px,100%);
+  min-height:100%;
   padding:24px;
+  background:radial-gradient(ellipse at 50% 20%,#22384a 0,#111c26 42%,#0e1721 90%);
+}
+.login-card {
+  width:min(456px,100%);
+  padding:32px;
   display:grid;
-  gap:14px;
-  border:1px solid var(--ui-line);
-  background:var(--ui-surface-panel);
-  border-radius:var(--panel-radius)
+  gap:18px;
+  border:1px solid #405568;
+  border-top:3px solid var(--ui-orange);
+  background:#172531;
+  border-radius:var(--panel-radius);
+  box-shadow:0 20px 70px #060c15a0;
 }
-
-.login-logo {
-  width:min(250px, 100%);
-  height:62px;
-  object-fit:contain;
-  justify-self:center
-}
-
-.login-card h1 {
-  font-size:22px;
-  font-weight:700;
-  text-align:center
-}
-
-.login-card form {
-  display:grid;
-  gap:10px
-}
-
-.login-card button {
-  background:var(--ui-orange);
-  font-weight:700;
-  border:1px solid var(--ui-orange-edge);
-  color:#15232e;
-  min-height:42px
-}
-
-.login-card input {
-  width:100%
-}
-
-#loginError:empty {
-  display:none
-}
-
+.login-logo { width:min(216px,100%); height:56px; object-fit:contain; justify-self:center; }
+.login-card h1 { font-size:25px; font-weight:700; text-align:center; }
+.login-card form { display:grid; gap:9px; }
+.login-card label { font-size:14px; color:var(--ui-text-secondary); }
+.login-key-field { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:7px; align-items:stretch; }
+.login-card input { width:100%; min-height:46px; background:#0f1a24; border-color:#42576a; font-size:15px; }
+.login-card button[type="submit"] { margin-top:7px; background:var(--ui-orange); font-weight:700; border:1px solid var(--ui-orange-edge); color:#15232e; min-height:46px; border-radius:6px; }
+.login-card button[type="submit"]:hover:not(:disabled) { background:#ffb13b; }
+.login-card #showKey { height:46px; color:var(--ui-text-secondary); background:#223343; border-color:#42576a; font-size:13px; }
+#loginError { margin:0; padding:10px 12px; border:1px solid #67434a; border-radius:6px; background:#382832; }
+#loginError[data-kind="loading"] { border:0; background:transparent; padding:0; }
+#loginError:empty { display:none; }
+@media(max-width:480px) { .login-card { padding:24px 18px; } }
 .legacy-section {
   display:grid;
   gap:12px

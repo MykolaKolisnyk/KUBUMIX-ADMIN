@@ -14,7 +14,7 @@ export function clearSession() {
 // Перевіряє введений ключ через сервер до відкриття адмінпанелі.
 export async function login(attempt) {
   clearSession();
-  if (!/^[A-Za-z0-9_-]{43}$/.test(attempt)) throw Error('Некоректний формат ключа');
+  if (!/^[A-Za-z0-9_-]{43}$/.test(attempt)) throw Error('Ключ має містити 43 символи');
   key = attempt;
   const current = generation;
   try {
@@ -50,17 +50,17 @@ export async function api(op, payload = {}) {
       });
     } catch (error) {
       if (g !== generation) throw Error('Сеанс завершено');
-      if (timedOut) throw Error('Час очікування відповіді вичерпано. Спробуйте ще раз');
-      throw Error('Не вдалося з’єднатися із сервером. Перевірте підключення');
+      if (timedOut) throw Error('Сервер не відповів за 25 секунд');
+      throw Error('Не вдалося з’єднатися із сервером');
     }
     let v;
     try { v = await r.json(); }
     catch { v = { error: 'Некоректна відповідь сервера' }; }
     if (g !== generation) throw Error('Сеанс завершено');
-    if (timedOut) throw Error('Час очікування відповіді вичерпано. Спробуйте ще раз');
+    if (timedOut) throw Error('Сервер не відповів за 25 секунд');
     if (!r.ok || v?.error) {
       if (op === 'login' && (r.status === 401 || r.status === 403 || v?.error === 'unauthorized' || v?.error === 'forbidden'))
-        throw Error('Доступ заборонено. Перевірте секретний ключ');
+        throw Error('Секретний ключ не підтверджено сервером');
       throw Error(v?.error || 'HTTP ' + r.status);
     }
     if (!v || typeof v !== 'object' || Array.isArray(v)) throw Error('Некоректна відповідь сервера');

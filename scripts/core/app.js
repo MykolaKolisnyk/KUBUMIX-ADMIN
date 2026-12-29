@@ -1,6 +1,19 @@
 // Вхід за серверним ключем, сумісність API старої адмінпанелі та ліниве відкриття розділів.
-import { login, clearSession, authenticated, api } from './api.js?v=11';
+import { login, clearSession, authenticated, api } from './api.js?v=13';
 const $ = id => document.getElementById(id);
+window.adminErrorText = error => {
+  const message = String(error?.message || '');
+  const errors = {
+    forbidden: 'Доступ заборонено',
+    unauthorized: 'Сеанс завершено',
+    unavailable: 'Сервер адміністративних операцій недоступний',
+    database_unavailable: 'База даних недоступна',
+    forbidden_operation: 'Операція недоступна',
+    invalid_request: 'Сервер не прийняв запит',
+    invalid_token: 'Некоректний ключ доступу'
+  };
+  return errors[message] || (/^[А-Яа-яІіЇїЄєҐґ]/u.test(message) ? message : 'Не вдалося виконати запит');
+};
 const service = {
   get canAdmin() {
     return authenticated();
@@ -90,7 +103,7 @@ const loadStyle = id => {
   const p = new Promise((resolve, reject) => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = 'styles/sections/' + id + '.css?v=11';
+    link.href = 'styles/sections/' + id + '.css?v=13';
     link.onload = resolve;
     link.onerror = () => {
       styles.delete(id);
@@ -112,7 +125,7 @@ window.loadAdminSection = async (id, pane, onUnread) => {
   pane.replaceChildren(window.uiState('loading', 'Завантаження'));
   const fresh = e => authenticated() && pane.isConnected && !pane.hidden && epochs.get(pane) === e;
   try {
-    const [mod] = await Promise.all([import('../sections/' + id + '.js?v=12'), loadStyle(id)]);
+    const [mod] = await Promise.all([import('../sections/' + id + '.js?v=13'), loadStyle(id)]);
     if (!fresh(epoch)) return;
     if (['gifts', 'coins', 'feedback'].includes(id)) {
       pane.replaceChildren();
@@ -166,13 +179,13 @@ window.loadAdminSection = async (id, pane, onUnread) => {
             await success?.();
           }
         } catch (e) {
-          setStatus(e.message, 'error');
+          setStatus(window.adminErrorText(e), 'error');
         }
       }
     };
     await mod.render(ctx, epoch);
   } catch (e) {
-    if (fresh(epoch)) pane.replaceChildren(window.uiState('error', e.message, '', {
+    if (fresh(epoch)) pane.replaceChildren(window.uiState('error', window.adminErrorText(e), '', {
       action: () => window.loadAdminSection(id, pane, onUnread)
     }));
   }
@@ -181,25 +194,35 @@ window.logoutAdmin = () => {
   window.closeAdminPanel?.();
   clearSession();
   $('key').value = '';
+  $('key').type = 'password';
+  $('showKey').textContent = 'Показати';
+  $('showKey').setAttribute('aria-pressed', 'false');
   $('login').hidden = false;
   $('loginError').textContent = '';
   $('key').focus();
 };
+$('showKey').onclick = () => {
+  const visible = $('key').type === 'password';
+  $('key').type = visible ? 'text' : 'password';
+  $('showKey').textContent = visible ? 'Приховати' : 'Показати';
+  $('showKey').setAttribute('aria-pressed', String(visible));
+};
 $('loginForm').onsubmit = async e => {
   e.preventDefault();
-  const b = e.submitter;
+  const b = e.submitter || $('loginForm').querySelector('button[type=submit]');
   b.disabled = true;
   window.inlineState($('loginError'), 'loading', 'Перевірка доступу');
   try {
     await login($('key').value.trim());
-    await import('./panel.js?v=11');
+    await import('./panel.js?v=13');
     $('key').value = '';
     $('login').hidden = true;
     window.openAdminPanel();
   } catch (err) {
+    window.closeAdminPanel?.();
     clearSession();
     $('login').hidden = false;
-    window.inlineState($('loginError'), 'error', err.message);
+    window.inlineState($('loginError'), 'error', window.adminErrorText(err));
   } finally {
     b.disabled = false;
   }

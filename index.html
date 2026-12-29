@@ -8,22 +8,23 @@
     <meta http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://vcfemeccohqyowkxrajv.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
     <title>KUBUMIX ADMIN</title>
-    <link rel="stylesheet" href="styles/base.css?v=11">
-    <link rel="stylesheet" href="styles/layout.css?v=11">
-    <link rel="stylesheet" href="styles/components.css?v=11">
-    <script type="module" src="scripts/core/app.js?v=12"></script>
+    <link rel="stylesheet" href="styles/base.css?v=13">
+    <link rel="stylesheet" href="styles/layout.css?v=13">
+    <link rel="stylesheet" href="styles/components.css?v=13">
+    <script type="module" src="scripts/core/app.js?v=13"></script>
   </head>
   <body>
     <!-- Форма входу за серверним ключем. -->
     <main id="login">
       <section class="login-card">
         <img class="login-logo" src="assets/brand/logo.webp?v=20261227-817-brand" alt="KUBUMIX">
-        <h1>Вхід</h1>
+        <h1>Адмінпанель</h1>
         <form id="loginForm">
-          <label>
-            Секретний ключ
-            <input id="key" type="password" required autocomplete="off">
-          </label>
+          <label for="key">Секретний ключ</label>
+          <div class="login-key-field">
+            <input id="key" type="password" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+            <button id="showKey" type="button" aria-pressed="false" aria-label="Показати або приховати секретний ключ">Показати</button>
+          </div>
           <button type="submit">Увійти</button>
         </form>
         <p id="loginError" class="error" role="status"></p>

@@ -107,7 +107,7 @@
     close();
   };
   function error(e) {
-    return e?.message === 'forbidden' ? tr('Access denied', 'Доступ заборонено') : tr('Request failed. Please try again', 'Не вдалося виконати запит. Спробуйте ще раз');
+    return window.adminErrorText?.(e) || tr('Request failed', 'Не вдалося виконати запит');
   }
   window.openAdminPanel = () => {
     if (!window.accountService?.canAdmin || panel) return;
@@ -133,7 +133,7 @@
     const card = el('section', 'adminCard'),
       head = el('header', 'adminHead'),
       heading = el('div', 'ui-adminPanel-heading-div'),
-      title = el('h2', 'ui-adminPanel-title-h2', 'KUBUMIX ADMIN');
+      title = el('h2', 'ui-adminPanel-title-h2', 'Адмінпанель');
     title.id = 'adminTitle';
     heading.append(title);
     const brand = el('div', 'adminBrand');
@@ -144,12 +144,20 @@
     brand.setAttribute('aria-label', 'KUBUMIX ADMIN');
     const logout = btn('Вийти', () => window.logoutAdmin(), 'adminSecondary adminLogout');
     head.append(brand, logout);
-    card.append(head);
+    const workspace = el('div', 'adminWorkspace'),
+      sidebar = el('aside', 'adminSidebar'),
+      main = el('main', 'adminMain'),
+      sectionHead = el('header', 'adminSectionHead'),
+      sectionTitle = el('h1', 'adminCurrentSection', 'Гравці');
+    sectionHead.append(sectionTitle);
+    main.append(sectionHead);
+    workspace.append(sidebar, main);
+    card.append(head, workspace);
     const body = el('div', 'adminBody'),
       left = el('section', 'adminList'),
       right = el('section', 'adminDetail');
     body.append(left, right);
-    card.append(body);
+    main.append(body);
     panel.append(card);
     document.body.append(panel);
     const search = el('form', 'adminSearch'),
@@ -224,10 +232,10 @@
       appealSwitch = btn(tr('Block appeals', 'Оскарження блокувань'), () => view('appeals'));
     blockedPane.hidden = blockNav.hidden = true;
     blockNav.append(blockedSwitch, appealSwitch);
-    const presenceTab = btn(tr('Presence', 'Присутність'), () => view('presence')),
+    const presenceTab = btn(tr('Presence', 'Онлайн'), () => view('presence')),
       presencePane = el('section', 'adminReportPane adminPresencePane');
     presencePane.hidden = true;
-    const feedbackTab = btn(tr('Player requests', 'Звернення гравців'), () => view('feedback')),
+    const feedbackTab = btn(tr('Player requests', 'Звернення'), () => view('feedback')),
       feedbackPane = el('section', 'adminReportPane feedbackAdminPane');
     feedbackPane.hidden = true;
     const maintenanceTab = btn(window.translateUiText?.('Technical maintenance') || tr('Technical maintenance', 'Технічні роботи'), () => view('maintenance')),
@@ -239,8 +247,8 @@
       [feedbackTab, 'feedback'], [maintenanceTab, 'maintenance']]) tab.dataset.icon = icon;
     tabs.append(playersTab, presenceTab, reportsTab, appealsTab, giftsTab, coinsTab, feedbackTab, maintenanceTab);
     tabs.setAttribute('aria-label', tr('Administration sections', 'Розділи адміністрування'));
-    head.insertBefore(tabs, logout);
-    card.append(presencePane, reportPane, blockNav, blockedPane, appealsPane, giftsPane, coinsPane, feedbackPane, maintenancePane);
+    sidebar.append(tabs);
+    main.append(presencePane, reportPane, blockNav, blockedPane, appealsPane, giftsPane, coinsPane, feedbackPane, maintenancePane);
     reportPane.hidden = true;
     playersTab.classList.add('active');
     playersTab.setAttribute('aria-current', 'page');
@@ -257,11 +265,12 @@
       feedbackPane.hidden = show !== 'feedback';
       feedbackTab.classList.toggle('active', show === 'feedback');
       if (show === 'feedback') window.loadAdminSection('feedback', feedbackPane, n => {
-        feedbackTab.textContent = tr('Player requests', 'Звернення гравців') + (n ? ' (' + n + ')' : '');
+        feedbackTab.textContent = tr('Player requests', 'Звернення') + (n ? ' (' + n + ')' : '');
       });
       window.closeGiftCalendar?.();
       const sections = new Map([[false, playersTab], [true, reportsTab], ['presence', presenceTab], ['blocked', appealsTab], ['appeals', appealsTab], ['gifts', giftsTab], ['coins', coinsTab], ['feedback', feedbackTab], ['maintenance', maintenanceTab]]);
       const activeTab = sections.get(show) || playersTab;
+      sectionTitle.textContent = activeTab.textContent.replace(/ \(\d+\)$/, '');
       for (const button of tabs.querySelectorAll('button')) {
         if (button === activeTab) button.setAttribute('aria-current', 'page');else button.removeAttribute('aria-current');
       }
@@ -362,7 +371,7 @@
         if (!panel || epoch !== reportEpoch) return;
         reportPane.replaceChildren();
         const toolbar = el('div', 'adminReportToolbar');
-        toolbar.append(el('h3', 'ui-adminPanel-loadReports-toolbar-h3', tr('Player reports', 'Скарги')), btn(tr('Refresh', 'Оновити'), loadReports));
+        toolbar.append(btn(tr('Refresh', 'Оновити'), loadReports));
         reportPane.append(toolbar);
         if (!result.reports.length) reportPane.append(window.uiState('empty', tr('No reports', 'Скарг немає'), '', {
           icon: 'documents'
@@ -764,7 +773,7 @@
         presenceValue = el('strong', 'adminPresenceBadge');
       presenceValue.dataset.presenceId = String(p.playerId);
       applyPresence(presenceValue, p.playerId);
-      presenceCell.append(el('small', '', tr('Presence', 'Присутність')), presenceValue);
+      presenceCell.append(el('small', '', tr('Presence', 'Онлайн')), presenceValue);
       meta.append(presenceCell);
       right.append(meta);
       api().shop({
@@ -882,7 +891,7 @@
         }
       }
     });
-    head.querySelector('button').focus({
+    playersTab.focus({
       preventScroll: true
     });
     load();
