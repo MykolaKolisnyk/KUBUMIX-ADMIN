@@ -1,5 +1,5 @@
 // Вхід за серверним ключем, сумісність API старої адмінпанелі та ліниве відкриття розділів.
-import { login, clearSession, authenticated, api } from './api.js';
+import { login, clearSession, authenticated, api } from './api.js?v=11';
 const $ = id => document.getElementById(id);
 const service = {
   get canAdmin() {
@@ -90,7 +90,7 @@ const loadStyle = id => {
   const p = new Promise((resolve, reject) => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = 'styles/sections/' + id + '.css?v=9';
+    link.href = 'styles/sections/' + id + '.css?v=11';
     link.onload = resolve;
     link.onerror = () => {
       styles.delete(id);
@@ -112,7 +112,7 @@ window.loadAdminSection = async (id, pane, onUnread) => {
   pane.replaceChildren(window.uiState('loading', 'Завантаження'));
   const fresh = e => authenticated() && pane.isConnected && !pane.hidden && epochs.get(pane) === e;
   try {
-    const [mod] = await Promise.all([import('../sections/' + id + '.js?v=10'), loadStyle(id)]);
+    const [mod] = await Promise.all([import('../sections/' + id + '.js?v=11'), loadStyle(id)]);
     if (!fresh(epoch)) return;
     if (['gifts', 'coins', 'feedback'].includes(id)) {
       pane.replaceChildren();
@@ -158,7 +158,7 @@ window.loadAdminSection = async (id, pane, onUnread) => {
         } else clearInterval(c);
       },
       action: async (op, payload, prompt, success) => {
-        if (!fresh(epoch) || prompt && !(await window.adminConfirm(prompt))) return;
+        if (!fresh(epoch) || prompt && !(await window.adminConfirm(prompt)) || !fresh(epoch)) return;
         try {
           await api(op, payload);
           if (fresh(epoch)) {
@@ -189,17 +189,17 @@ $('loginForm').onsubmit = async e => {
   e.preventDefault();
   const b = e.submitter;
   b.disabled = true;
-  $('loginError').textContent = '';
+  window.inlineState($('loginError'), 'loading', 'Перевірка доступу');
   try {
     await login($('key').value.trim());
-    await import('./panel.js?v=10-brand817');
+    await import('./panel.js?v=11');
     $('key').value = '';
     $('login').hidden = true;
     window.openAdminPanel();
   } catch (err) {
     clearSession();
     $('login').hidden = false;
-    $('loginError').textContent = err.message;
+    window.inlineState($('loginError'), 'error', err.message);
   } finally {
     b.disabled = false;
   }

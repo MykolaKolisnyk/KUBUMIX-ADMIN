@@ -831,7 +831,7 @@
 /* Єдиний верхній ряд: навігація, логотип і вихід. */
 .adminHead > .adminTabs {
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 2px;
   align-self: stretch;
   align-items: stretch;
@@ -967,7 +967,7 @@
   .adminHead > .adminTabs > button { min-height: 48px; font-size: 12px; }
 }
 @media (max-width: 760px) {
-  .adminHead > .adminTabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+  .adminHead > .adminTabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
   .adminHead > .adminTabs > button { flex-direction: row; min-height: 34px; font-size: 12px; }
   .adminBody { padding: 8px; gap: 8px; grid-template-columns: 1fr; grid-template-rows: minmax(155px, 42%) minmax(0, 1fr); }
   .adminDetail { padding: 12px; }
@@ -1078,3 +1078,15 @@
   .adminPresenceRow { grid-template-columns: 36px minmax(0, 1fr) auto; }
   .adminPresenceRow button { grid-column: 2 / -1; width: auto; justify-self: end; }
 }
+
+/* Рівномірні 8 вкладок; на дуже вузькому екрані 2 колонки, без порожніх слотів. */
+@media (max-width: 440px) {
+  .adminHead > .adminTabs { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .adminHead > .adminTabs > button { font-size: 11px; }
+}
+.adminHead > .adminTabs > button { font-stretch: 80%; }
+.adminDetail .adminMeta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.adminDetail .adminMeta > div strong { overflow-wrap: anywhere; }
+.adminBackdrop .adminNotice[data-kind="error"] { color: var(--red); }
+.adminBackdrop .adminNotice[data-kind="success"] { color: var(--green); }
+@media (max-width:760px) { .adminDetail .adminMeta { grid-template-columns: repeat(2,minmax(0,1fr)); } }

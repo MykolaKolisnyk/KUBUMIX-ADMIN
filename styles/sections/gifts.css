@@ -867,3 +867,5 @@
   .adminBackdrop .adminGiftCampaign { grid-template-columns: 54px minmax(0, 1fr); }
   .adminBackdrop .adminGiftCampaign > button { grid-column: 2; justify-self: end; }
 }
+
+.adminGiftRegistrationNote { color:var(--ui-blue-text); font-size:var(--type-caption); line-height:1.5; overflow-wrap:anywhere; }

@@ -95,7 +95,7 @@ window.renderAdminCoins = async pane => {
   // Шукає гравця та показує його актуальний баланс перед операцією.
   async function lookup() {
     clearTimeout(timer);
-    if (busy) return;
+    if (busy || !pane.isConnected || pane.hidden || !account()?.canAdmin) return;
     const t = numeric(id.value),
       n = ++seq;
     target = null;

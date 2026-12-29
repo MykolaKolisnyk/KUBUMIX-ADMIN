@@ -1,8 +1,9 @@
 /* Основна палітра, типографіка, поля та кнопки з гри KUBUMIX. */
 @font-face {
-  font-family:"IBM Plex Sans";
-  src:url("../assets/fonts/IBM-Plex-Sans.ttf") format("truetype");
-  font-weight:100 700;
+  font-family:"Science Gothic";
+  src:url("../assets/fonts/sciencegothic-variable.woff2") format("woff2");
+  font-weight:100 900;
+  font-stretch:50% 200%;
   font-display:swap
 }
 
@@ -66,7 +67,7 @@
   --scrollbar-thumb-edge: #b0b0b0;
   --scrollbar-hover: var(--ui-orange);
   --scrollbar-active: var(--ui-orange-bottom);
-  --game-font: "IBM Plex Sans", sans-serif;
+  --game-font: "Science Gothic", sans-serif;
   --match-table-width: min(94vw, clamp(880px, 70vw, 1320px));
   --match-table-font: clamp(11px, calc(10px + .26vw), 15px);
   --match-table-caption: clamp(10px, calc(9px + .19vw), 13px);
@@ -152,7 +153,8 @@ html,body {
   height:100%;
   background:var(--ui-surface-deep);
   color:var(--ui-text);
-  font:var(--type-body)/1.4 var(--game-font)
+  font:var(--type-body)/1.4 var(--game-font);
+  font-stretch:80%
 }
 
 [hidden] {

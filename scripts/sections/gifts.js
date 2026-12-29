@@ -2,8 +2,7 @@
 import { GIFT_CATALOG } from "../data/gift-catalog.js?v=9";
 import { THEME_TRANSLATIONS } from "../data/gift-translations.js?v=9";
 const gameLanguage = 'uk',
-  localizedGameText = (en, uk) => uk,
-  GAME_VERSION = '2.0.540';
+  localizedGameText = (en, uk) => uk;
 const gameViewport = {
   rect: n => n.getBoundingClientRect(),
   get width() {
@@ -663,6 +662,7 @@ window.renderAdminGifts = async (pane, offset = 0) => {
         submit.disabled = false;
         return;
       }
+      if (!pane.isConnected || pane.hidden || seq !== adminEpoch || !account()?.canAdmin) { submit.disabled = false; return; }
       msg.textContent = tr('Publishing', 'Публікація');
       try {
         await giftApi({
@@ -711,6 +711,8 @@ window.renderAdminGifts = async (pane, offset = 0) => {
         [key, label] = campaignStatus(g, time());
       top.append(el('h3', 'ui-gifts-top-h3', name(g)), el('span', 'adminGiftBadge ' + key, label));
       info.append(top, el('p', 'adminGiftCampaignDescription', desc(g)));
+      const registration = g.id === 'registration';
+      if (registration) info.append(el('p', 'adminGiftRegistrationNote', 'Постійний подарунок за реєстрацію · для кожного зареєстрованого гравця · отримання один раз. Видалення недоступне.'));
       const meta = el('div', 'adminGiftCampaignMeta');
       if (g.amount > 0) meta.append(coin(g));
       for (const [id, n] of gearEntries(g)) meta.append(el('span', 'giftEquipmentAdmin', gearName(id) + ' x' + n));
@@ -718,6 +720,7 @@ window.renderAdminGifts = async (pane, offset = 0) => {
       info.append(meta);
       const remove = button(tr('Delete gift', 'Видалити подарунок'), async () => {
         if (remove.disabled || !(await window.adminConfirm(tr('Delete this gift? Players will no longer see or claim it. Already received rewards will not be removed', 'Видалити цей подарунок? Гравці більше не бачитимуть його й не зможуть забрати. Уже отримані нагороди залишаться')))) return;
+        if (registration || !pane.isConnected || pane.hidden || seq !== adminEpoch || !account()?.canAdmin) return;
         remove.disabled = true;
         try {
           await giftApi({
@@ -732,7 +735,7 @@ window.renderAdminGifts = async (pane, offset = 0) => {
       }, 'adminDanger');
       remove.disabled = !ready;
       card.append(themeArt(g, 'adminGiftCampaignArt'), info);
-      if (g.id !== 'registration') card.append(remove);
+      if (!registration) card.append(remove);
       list.append(card);
     }
     if (offset > 0 || result.has_more) {

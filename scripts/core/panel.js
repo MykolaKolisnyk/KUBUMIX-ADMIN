@@ -158,11 +158,12 @@
     input.placeholder = tr('Nickname or player ID', 'Нікнейм або ID гравця');
     input.setAttribute('aria-label', input.placeholder);
     input.maxLength = 100;
-    let playerSearchTimer = null;
+    let playerSearchTimer = null, playerSearchDirty = false;
     // Відкладає запит пошуку, щоб не надсилати його після кожного натискання клавіші.
     const playerSearch = delay => {
       clearTimeout(playerSearchTimer);
       query = input.value.trim();
+      playerSearchDirty = true;
       offset = 0;
       selected = null;
       version++;
@@ -267,7 +268,9 @@
       body.hidden = !!show;
       presencePane.hidden = show !== 'presence';
       presenceTab.classList.toggle('active', show === 'presence');
-      if (show === 'presence') refreshPresence(true);else if (!show) refreshPresence();
+      if (show === 'presence') refreshPresence(true);else if (!show) {
+        if (playerSearchDirty) load();else refreshPresence();
+      }
       reportPane.hidden = show !== true;
       appealsPane.hidden = show !== 'appeals';
       giftsPane.hidden = show !== 'gifts';
@@ -297,6 +300,7 @@
       input.value = query;
       offset = 0;
       selected = id;
+      playerSearchDirty = false;
       view(false);
       load();
     }
@@ -531,7 +535,6 @@
     const presenceLabel = mode => ({
       menu: tr('Main menu', 'Головне меню'),
       online: tr('Online battle', 'Онлайн-бій'),
-      offline: tr('Offline battle', 'Офлайн-бій'),
       range: tr('Training range', 'Полігон'),
       away: tr('Not connected', 'Не в мережі')
     })[mode] || tr('Unknown', 'Невідомо');
@@ -609,7 +612,7 @@
       const total = el('div', 'adminPresenceTotal');
       total.append(el('strong', '', String(r.total)), el('span', '', tr('In game now', 'Зараз у грі')));
       liveTotals.append(total);
-      for (const mode of ['menu', 'online', 'offline', 'range', 'editor']) {
+      for (const mode of ['menu', 'online', 'range']) {
         const tile = el('div', 'adminPresenceCount');
         tile.append(el('strong', '', String(r.counts?.[mode] || 0)), el('span', '', presenceLabel(mode)));
         liveTotals.append(tile);
@@ -682,6 +685,8 @@
 
     // Отримує список гравців з активним фільтром і параметрами сторінки.
     async function load() {
+      clearTimeout(playerSearchTimer);
+      playerSearchDirty = false;
       const n = ++version;
       detailVersion++;
       notice.replaceChildren();
@@ -739,7 +744,7 @@
       heading.append(window.makePlayerAvatar(p.nickname, p.playerId === 1, false), el('h3', 'ui-adminPanel-select-heading-h3', p.nickname || '—'), el('span', 'adminBadge', '#' + p.playerId));
       right.append(heading);
       const meta = el('div', 'adminMeta');
-      for (const [a, b] of [[tr('Platform', 'Платформа'), ({itch:'itch.io',gamejolt:'Game Jolt',playgama:'Playgama',y8:'Y8'})[p.provider] || p.provider || '—'], [tr('Platform name', 'Ім’я на платформі'), p.platformName || '—'], [tr('Level', 'Рівень'), p.level], [tr('Experience', 'Досвід'), p.xp + ' XP'], [tr('Created', 'Створено'), date(p.createdAt)], [tr('Status', 'Статус'), p.blocked ? tr('Blocked', 'Заблоковано') : tr('Account active', 'Акаунт активний')]]) {
+      for (const [a, b] of [[tr('Level', 'Рівень'), p.level], [tr('Experience', 'Досвід'), p.xp + ' XP'], [tr('Created', 'Створено'), date(p.createdAt)], [tr('Status', 'Статус'), p.blocked ? tr('Blocked', 'Заблоковано') : tr('Account active', 'Акаунт активний')]]) {
         const item = el('div', 'ui-adminPanel-select-item-div');
         item.append(el('small', 'ui-adminPanel-select-item-small', a), el('strong', 'ui-adminPanel-select-item-strong', String(b ?? '—')));
         meta.append(item);
