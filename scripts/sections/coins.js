@@ -128,7 +128,7 @@ window.renderAdminCoins = async pane => {
   async function change(remove) {
     const t = numeric(id.value),
       count = numeric(amount.value);
-    if (busy || t === null || t !== target) return;
+    if (busy || t === null || t !== target || !pane.isConnected || pane.hidden || !account()?.canAdmin) return;
     if (count === null) {
       msg.textContent = tr('Enter a positive whole number', 'Введіть ціле додатне число');
       amount.focus();
@@ -144,6 +144,9 @@ window.renderAdminCoins = async pane => {
     const action = remove ? 'gift_admin_deduct' : 'gift_admin_grant',
       signature = JSON.stringify([action, t, count]);
     try {
+      const verb = remove ? 'Списати' : 'Нарахувати';
+      const confirmed = await window.adminConfirm(verb + ' ' + formatKubcoins255(count) + ' кубкоїнів для гравця ID ' + t + '?', { ok: verb });
+      if (!confirmed || !pane.isConnected || pane.hidden || t !== target || !account()?.canAdmin) return;
       window.gameLoading.inline(msg, remove ? tr('Deducting Kubcoins', 'Списання кубкоїнів') : tr('Granting Kubcoins', 'Нарахування кубкоїнів'));
       if (!request || request.signature !== signature) request = {
         signature,
