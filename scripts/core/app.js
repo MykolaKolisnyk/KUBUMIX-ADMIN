@@ -125,7 +125,7 @@ window.loadAdminSection = async (id, pane, onUnread) => {
   pane.replaceChildren(window.uiState('loading', 'Завантаження'));
   const fresh = e => authenticated() && pane.isConnected && !pane.hidden && epochs.get(pane) === e;
   try {
-    const [mod] = await Promise.all([import('../sections/' + id + '.js?v=15'), loadStyle(id)]);
+    const [mod] = await Promise.all([import('../sections/' + id + '.js?v=16'), loadStyle(id)]);
     if (!fresh(epoch)) return;
     if (['gifts', 'coins', 'feedback'].includes(id)) {
       pane.replaceChildren();

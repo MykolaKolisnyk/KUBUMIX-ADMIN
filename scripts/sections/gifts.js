@@ -1,5 +1,5 @@
 // Оригінальний редактор подарунків V230: оформлення, 12 мов, нагороди, період, одержувачі та кампанії.
-import { GIFT_CATALOG, GIFT_NAMES, FINISH_NAMES, OPTIC_NAMES, UPGRADE_NAMES } from "../data/gift-catalog.js?v=14";
+import { GIFT_CATALOG, GIFT_NAMES, FINISH_NAMES, OPTIC_NAMES, UPGRADE_NAMES } from "../data/gift-catalog.js?v=16";
 import { THEME_TRANSLATIONS } from "../data/gift-translations.js?v=9";
 const gameLanguage = 'uk',
   localizedGameText = (en, uk) => uk;
@@ -127,7 +127,7 @@ const coin = g => {
   n.append(art('giftCoin', 'assets/ui/kubcoin.webp'), el('strong', 'ui-gifts-coin-n-strong', String(g.amount)));
   return n;
 };
-const gearIds = ['grenade:gx01', 'grenade:gx02', 'grenade:gx03', 'grenade:gx04', 'special:qx01', 'special:qx02', 'special:qx03', 'special:lx10', 'special:lx60', 'special:lx80'];
+const gearIds = ['grenade:burst', 'grenade:flare', 'grenade:ripple', 'grenade:tremor', 'special:anchor', 'special:shatter', 'special:halo', 'special:pike', 'special:maelstrom', 'special:arcfall'];
 // Повертає унікальні записи каталогу, доступні для вибору нагород.
 const rewardCatalog = () => [...catalogMap.values()];
 const gearName = id => {
